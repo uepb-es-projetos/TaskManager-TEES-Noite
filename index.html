@@ -1841,7 +1841,7 @@ function renderHomeView(container) {
   html += '<div class="directory-panel">';
   html += '  <div class="directory-header">';
   html += '    <span class="directory-header-title">Projetos de Software Cadastrados</span>';
-  html += '    <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Total: ' + totalProjects + ' equipes</span>';
+  html += '    <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Total: ' + (totalProjects === 1 ? '1 projeto' : totalProjects + ' projetos') + '</span>';
   html += '  </div>';
 
   html += '  <div class="project-directory-list" id="project-directory-list">';
