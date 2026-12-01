@@ -1,6 +1,19 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-01T03:49:56.736Z",
-  "total": 0,
-  "issues": []
+  "updatedAt": "2026-12-01T20:20:41.541Z",
+  "total": 1,
+  "issues": [
+    {
+      "number": 1,
+      "title": "EX2",
+      "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nAtraso no registro manual das despesas diárias pelo usuário\n\n### Causa e consequência\n\nProcesso de cadastro com muitas etapas pode desmotivar o usuário a manter os registros em dia, comprometendo a precisão do saldo e dos relatórios.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nModerado\n\n### Justificativa da escolha\n\nteste\n\n### Ação preventiva / Resposta ao risco\n\nGarantir o fluxo rápido de adição de receitas e despesas em até 3 cliques, com valores e categorias predefinidas.\n\n### Responsável pelo acompanhamento\n\nAna Luiza (UX/Frontend) e Thyago (PO/Fullstack)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/1",
+      "created_at": "2026-12-01T20:20:25Z",
+      "updated_at": "2026-12-01T20:20:25Z",
+      "user": {
+        "login": "thyagodnz"
+      },
+      "labels": []
+    }
+  ]
 }
