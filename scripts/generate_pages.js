@@ -300,16 +300,12 @@ const MASTER_CSS = `
     gap: 12px;
   }
 
-  .context-title-group { display: flex; align-items: center; gap: 10px; }
+  .context-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .context-title { font-size: 14px; font-weight: 700; color: var(--uepb-black); }
   .context-meta-tag {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--uepb-red);
-    background-color: var(--uepb-red-subtle);
-    border: 1px solid var(--uepb-red-border);
-    padding: 2px 8px;
-    border-radius: 3px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
   }
 
   .search-input-box {
@@ -435,12 +431,13 @@ const MASTER_CSS = `
 
   .team-tag-pill {
     font-size: 11px;
-    font-weight: 800;
-    color: #FFFFFF;
-    background-color: var(--uepb-black);
-    padding: 2px 7px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background-color: #F1F5F9;
+    border: 1px solid var(--border-medium);
+    padding: 1px 6px;
     border-radius: 3px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }
 
   .project-name-link {
@@ -693,9 +690,9 @@ const MASTER_CSS = `
 
   .risk-matrix-chip.example-chip {
     border-style: dashed;
-    border-color: #1E40AF;
-    background-color: #EFF6FF;
-    color: #1E3A8A;
+    border-color: var(--uepb-black);
+    background-color: #FFFFFF;
+    color: var(--uepb-black);
   }
 
   .risk-matrix-chip:hover {
@@ -784,16 +781,15 @@ const MASTER_CSS = `
 
   .origin-badge {
     display: inline-block;
-    margin-top: 4px;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 5px;
-    border-radius: 3px;
+    margin-top: 2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
     text-decoration: none;
     white-space: nowrap;
   }
-  .origin-github { background-color: var(--risk-low-bg); color: var(--risk-low-text); border: 1px solid var(--risk-low-border); }
-  .origin-example { background-color: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+  .origin-github { color: var(--text-muted); }
+  .origin-example { color: var(--text-muted); }
 
   .field-input-box {
     width: 100%;
@@ -1042,6 +1038,7 @@ function generateHtml() {
   <div class="context-bar-inner">
     <div class="context-title-group" id="context-title-container">
       <span class="context-title">Diretório de Projetos</span>
+      <span style="color:var(--border-strong);">&middot;</span>
       <span class="context-meta-tag">${TURMA_LABEL} &middot; 2026.2</span>
     </div>
     <div>
