@@ -52,6 +52,17 @@ async function fetchAllOpenIssues() {
 
 async function main() {
   const issues = await fetchAllOpenIssues();
+
+  if (fs.existsSync(OUT_PATH)) {
+    try {
+      const existing = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8'));
+      if (existing && JSON.stringify(existing.issues) === JSON.stringify(issues)) {
+        console.log(`No issue changes (${issues.length} open); keeping existing ${OUT_PATH}`);
+        return;
+      }
+    } catch (e) {}
+  }
+
   const payload = {
     repository: REPOSITORY,
     updatedAt: new Date().toISOString(),

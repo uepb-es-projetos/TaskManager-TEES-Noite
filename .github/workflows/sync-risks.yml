@@ -30,21 +30,29 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Sincronizar Issues abertas para data/risks.json
+      - name: Sincronizar Issues abertas e salvar se houver mudancas
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node scripts/sync_risks.js
-
-      - name: Commit data/risks.json se houver mudancas
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --hard origin/main
+          node scripts/sync_risks.js
           if ! git diff --quiet data/risks.json; then
             git add data/risks.json
             git commit -m "chore: sincroniza riscos das issues"
-            git pull --rebase origin main || true
-            git push origin main
+            if ! git push origin main; then
+              git fetch origin main
+              git reset --hard origin/main
+              node scripts/sync_risks.js
+              if ! git diff --quiet data/risks.json; then
+                git add data/risks.json
+                git commit -m "chore: sincroniza riscos das issues"
+                git push origin main
+              fi
+            fi
           fi
 
       - name: Setup Pages
