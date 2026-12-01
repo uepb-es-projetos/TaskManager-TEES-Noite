@@ -89,37 +89,18 @@ const MASTER_CSS = `
   :root {
     --uepb-red: #9E1B22;
     --uepb-red-hover: #7E1218;
-    --uepb-red-subtle: #FEF2F2;
-    --uepb-red-border: #FCA5A5;
-
-    --uepb-black: #111111;
-    --uepb-black-soft: #262626;
-
-    --bg-page: #FFFFFF;
-    --bg-surface: #FFFFFF;
-
-    --border-subtle: #E5E5E5;
-    --border-medium: #D4D4D4;
-    --border-strong: #A3A3A3;
 
     --text-primary: #111111;
     --text-secondary: #222222;
-    --text-muted: #444444;
+    --text-muted: #555555;
 
-    --risk-low-bg: #F0FDF4;
-    --risk-low-border: #BBF7D0;
+    --bg-page: #FFFFFF;
+    --border-subtle: #E5E5E5;
+    --border-strong: #111111;
+
     --risk-low-text: #166534;
-    --risk-low-dot: #22C55E;
-
-    --risk-med-bg: #FEFCE8;
-    --risk-med-border: #FEF08A;
     --risk-med-text: #854D0E;
-    --risk-med-dot: #EAB308;
-
-    --risk-high-bg: #FEF2F2;
-    --risk-high-border: #FECDD3;
-    --risk-high-text: #991B1B;
-    --risk-high-dot: #EF4444;
+    --risk-high-text: #9E1B22;
 
     --matrix-low-bg: #86EFAC;
     --matrix-low-border: #4ADE80;
@@ -134,12 +115,22 @@ const MASTER_CSS = `
   body {
     background-color: var(--bg-page);
     color: var(--text-primary);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
 
+  a {
+    color: var(--uepb-red);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    color: var(--uepb-red-hover);
+  }
+
+  /* Barra institucional superior */
   .inst-topbar {
     background-color: var(--uepb-red);
     color: #FFFFFF;
@@ -147,7 +138,7 @@ const MASTER_CSS = `
   }
 
   .inst-topbar-inner {
-    max-width: 1200px;
+    max-width: 1020px;
     margin: 0 auto;
     padding: 7px 24px;
     display: flex;
@@ -162,7 +153,6 @@ const MASTER_CSS = `
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: #FFFFFF;
-    font-size: 11px;
   }
 
   .inst-topbar-actions {
@@ -172,49 +162,41 @@ const MASTER_CSS = `
     flex-wrap: wrap;
   }
 
-  .topbar-turma-badge {
-    font-size: 11px;
-    font-weight: 700;
-    color: #FFFFFF;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
+  .topbar-sep { color: rgba(255, 255, 255, 0.55); user-select: none; }
 
-  .topbar-sep { color: rgba(255, 255, 255, 0.6); user-select: none; }
-
-  .topbar-btn-refresh {
-    font-size: 11px;
+  .topbar-action-link {
+    font-size: 11.5px;
     font-weight: 600;
     color: #FFFFFF;
     background: transparent;
     border: none;
     padding: 0;
     cursor: pointer;
-    text-decoration: none;
+    font-family: inherit;
+  }
+  .topbar-action-link:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
   }
 
-  .topbar-btn-refresh:hover { opacity: 0.85; text-decoration: underline; }
-
+  /* Cabeçalho principal limpo */
   .site-header {
-    background-color: var(--bg-surface);
+    background-color: #FFFFFF;
     border-bottom: 1px solid var(--border-subtle);
   }
 
   .site-header-inner {
-    max-width: 1200px;
+    max-width: 1020px;
     margin: 0 auto;
-    padding: 14px 24px;
+    padding: 18px 24px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 18px;
     flex-wrap: wrap;
-    gap: 16px;
   }
 
-  .brand-group { display: flex; align-items: center; gap: 16px; }
-
   .uepb-logo-img {
-    height: 78px;
+    height: 76px;
     width: auto;
     max-width: 100%;
     display: block;
@@ -223,375 +205,505 @@ const MASTER_CSS = `
 
   .brand-divider {
     width: 1px;
-    height: 54px;
-    background-color: var(--border-medium);
+    height: 52px;
+    background-color: var(--border-subtle);
   }
 
-  .brand-titles { display: flex; flex-direction: column; }
+  .brand-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
 
   .brand-discipline {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
-    color: var(--uepb-black);
+    color: var(--text-primary);
     line-height: 1.25;
   }
 
   .brand-sub {
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--text-muted);
     font-weight: 500;
   }
 
-  .header-actions {
+  /* Coluna única principal */
+  .app-container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 28px 24px 64px;
+  }
+
+  .status-line {
+    padding: 8px 0;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 13px;
+    color: var(--text-primary);
+  }
+
+  .save-feedback-line {
+    padding: 10px 0;
+    margin-bottom: 16px;
+    border-top: 1px solid var(--uepb-red);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 13px;
+    color: var(--text-primary);
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+  }
+
+  /* Página inicial: listagem contínua em coluna única */
+  .directory-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
     flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--text-primary);
   }
 
-  .sync-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 4px;
-    background-color: #F0F0F0;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-medium);
+  .directory-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
   }
 
-  .sync-pill.live {
-    background-color: var(--risk-low-bg);
-    color: var(--risk-low-text);
-    border-color: var(--risk-low-border);
+  .directory-count {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 6px;
   }
-
-  .sync-pill.cache {
-    background-color: var(--risk-med-bg);
-    color: var(--risk-med-text);
-    border-color: var(--risk-med-border);
-  }
-
-  .sync-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--text-muted);
-  }
-  .sync-pill.live .sync-dot { background-color: var(--risk-low-dot); }
-  .sync-pill.cache .sync-dot { background-color: var(--risk-med-dot); }
 
   .search-input-box {
-    width: 260px;
+    width: 280px;
     max-width: 100%;
     background-color: #FFFFFF;
-    border: 1px solid var(--border-medium);
-    border-radius: 4px;
-    padding: 6px 12px;
-    font-size: 12.5px;
+    border: 1px solid #CCCCCC;
+    border-radius: 2px;
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 13px;
     color: var(--text-primary);
     outline: none;
   }
-
   .search-input-box:focus {
-    background-color: #FFFFFF;
     border-color: var(--uepb-red);
   }
 
-  .app-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 24px 24px 60px;
-  }
-
-  .collab-notice {
-    background-color: #FFFFFF;
-    border: 1px solid var(--border-medium);
-    border-left: 4px solid var(--uepb-red);
-    border-radius: 6px;
-    padding: 12px 16px;
-    margin-bottom: 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 12.5px;
-    color: var(--text-secondary);
-  }
-
-  .collab-notice strong { color: var(--uepb-black); }
-
-  .draft-warning-banner {
-    background-color: var(--risk-med-bg);
-    border: 1px solid var(--risk-med-border);
-    border-left: 4px solid var(--risk-med-dot);
-    border-radius: 4px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    font-size: 12.5px;
-    color: var(--risk-med-text);
-    font-weight: 600;
-  }
-
-  .status-message {
-    background-color: #F7F7F7;
-    border: 1px solid var(--border-medium);
-    border-left: 3px solid var(--uepb-red);
-    border-radius: 4px;
-    padding: 10px 14px;
-    margin-bottom: 18px;
-    font-size: 13px;
-    color: var(--text-primary);
-  }
-
-  .save-feedback-banner {
-    background-color: var(--risk-low-bg);
-    border: 1px solid var(--risk-low-border);
-    border-left: 3px solid var(--risk-low-dot);
-    border-radius: 4px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    font-size: 13px;
-    color: var(--risk-low-text);
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .directory-panel {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    overflow: hidden;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  }
-
-  .directory-header {
-    background-color: #FFFFFF;
+  .project-entry {
+    padding: 22px 0;
     border-bottom: 1px solid var(--border-subtle);
-    padding: 14px 20px;
+  }
+
+  .project-entry-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
+    margin-bottom: 6px;
   }
 
-  .directory-header-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--uepb-black);
-  }
-
-  .project-directory-list { display: flex; flex-direction: column; }
-
-  .project-item-row {
-    padding: 18px 20px;
-    border-bottom: 1px solid var(--border-subtle);
-    display: grid;
-    grid-template-columns: 2fr 1.6fr 1fr auto;
-    align-items: center;
-    gap: 20px;
-    transition: background-color 0.15s ease;
-  }
-
-  .project-item-row:last-child { border-bottom: none; }
-  .project-item-row:hover { background-color: #F7F7F7; }
-
-  .project-info-main { display: flex; flex-direction: column; gap: 4px; }
-  .project-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-  .team-tag-pill {
-    font-size: 11px;
+  .project-entry-id {
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--uepb-red);
-    background-color: #FFFFFF;
-    border: 1px solid var(--border-medium);
-    padding: 1px 6px;
-    border-radius: 3px;
-    letter-spacing: 0.03em;
+    margin-right: 8px;
   }
 
-  .project-name-link {
-    font-size: 15px;
+  .project-entry-title {
+    font-size: 17px;
     font-weight: 700;
-    color: var(--uepb-black);
-    text-decoration: none;
+    color: var(--text-primary);
+  }
+  .project-entry-title:hover {
+    color: var(--uepb-red);
   }
 
-  .project-name-link:hover { color: var(--uepb-red); }
-
-  .project-scope-text { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; }
-
-  .project-team-meta { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
-  .po-info-text { color: var(--uepb-black); font-weight: 600; }
-  .po-label-prefix { color: var(--uepb-red); font-weight: 700; margin-right: 4px; }
-  .roster-info-text { color: var(--text-muted); font-size: 11.5px; line-height: 1.4; }
-
-  .project-resources-cell { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
-
-  .resource-badge-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
+  .project-entry-action {
+    font-size: 13px;
     font-weight: 600;
-    color: var(--text-secondary);
-    background-color: #F0F0F0;
-    border: 1px solid var(--border-medium);
-    padding: 3px 8px;
-    border-radius: 3px;
-    text-decoration: none;
-    transition: all 0.15s ease;
-  }
-
-  .resource-badge-btn:hover {
-    background-color: var(--uepb-red);
-    color: #FFFFFF;
-    border-color: var(--uepb-red);
-  }
-
-  .project-action-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-  .risk-count-indicator { font-size: 11px; font-weight: 600; color: var(--text-muted); }
-
-  .btn-access-matrix {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #FFFFFF;
-    background-color: var(--uepb-red);
-    border: 1px solid var(--uepb-red);
-    padding: 6px 14px;
-    border-radius: 4px;
-    text-decoration: none;
+    color: var(--uepb-red);
     white-space: nowrap;
   }
 
-  .btn-access-matrix:hover { background-color: var(--uepb-red-hover); border-color: var(--uepb-red-hover); }
-
-  .team-header-panel {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-top: 3px solid var(--uepb-red);
-    border-radius: 6px;
-    padding: 20px 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  }
-
-  .team-top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .btn-back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
+  .project-entry-desc {
+    font-size: 13.5px;
     color: var(--text-secondary);
-    text-decoration: none;
-    padding: 4px 10px;
-    border: 1px solid var(--border-medium);
-    border-radius: 4px;
-    background-color: #F7F7F7;
+    max-width: 82ch;
+    margin-bottom: 10px;
   }
 
-  .btn-back-link:hover {
-    background-color: var(--uepb-red);
-    color: #FFFFFF;
-    border-color: var(--uepb-red);
-  }
-
-  .team-project-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--uepb-black);
+  .project-entry-meta {
+    font-size: 13px;
+    color: var(--text-secondary);
     display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 8px 0 6px;
+    flex-direction: column;
+    gap: 6px;
   }
 
-  .team-project-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px; }
-
-  .team-details-grid {
-    background-color: #F7F7F7;
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    padding: 12px 16px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 10px 20px;
+  .inline-members-list {
+    list-style: none;
+    margin: 4px 0 2px;
+    padding: 0;
+  }
+  .inline-members-list li {
     font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
   }
 
-  .detail-field strong { color: var(--uepb-black); font-weight: 700; margin-right: 4px; }
-
-  .detail-field-links {
-    grid-column: 1 / -1;
+  .doc-links-row {
     display: flex;
-    gap: 10px;
     flex-wrap: wrap;
-    padding-top: 8px;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .matrix-section, .table-section, .scales-panel {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 6px;
-    padding: 20px 24px;
-    margin-bottom: 24px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  }
-
-  .matrix-section-header, .table-toolbar {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
+    gap: 6px 14px;
+    font-size: 13px;
+  }
+
+  .doc-text-link {
+    color: var(--uepb-red);
+    font-weight: 500;
+  }
+
+  .doc-link-sep {
+    color: #CCCCCC;
+    user-select: none;
+  }
+
+  /* Página do projeto: fluxo documental contínuo */
+  .doc-nav-row {
+    margin-bottom: 18px;
+  }
+
+  .back-text-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--uepb-red);
+  }
+
+  .project-doc-section {
+    padding-bottom: 26px;
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .section-heading-title { font-size: 16px; font-weight: 700; color: var(--uepb-black); margin: 0; }
-  .matrix-legend-row { display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: 600; }
-  .legend-pill-item { display: inline-flex; align-items: center; gap: 6px; }
-  .color-dot { width: 8px; height: 8px; border-radius: 2px; }
-  .dot-baixo { background-color: var(--risk-low-dot); }
-  .dot-medio { background-color: var(--risk-med-dot); }
-  .dot-alto { background-color: var(--risk-high-dot); }
+  .project-code-line {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--uepb-red);
+    margin-bottom: 4px;
+  }
 
-  .matrix-scroll-wrapper { width: 100%; overflow-x: auto; }
-  table.matrix-table { width: 100%; min-width: 740px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+  .project-heading {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 82ch;
+    margin-bottom: 20px;
+  }
+
+  .meta-block {
+    margin-bottom: 16px;
+  }
+  .meta-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .meta-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .meta-value {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .members-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .members-list li {
+    padding: 3px 0;
+    font-size: 13.5px;
+    color: var(--text-primary);
+  }
+
+  .member-role {
+    color: var(--text-muted);
+  }
+
+  /* Gestão de riscos */
+  .risk-management-section {
+    padding-top: 26px;
+  }
+
+  .risk-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--text-primary);
+    margin-bottom: 20px;
+  }
+
+  .risk-section-title-group {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .section-h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .risk-total-note {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .risk-section-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .btn-primary-red {
+    display: inline-block;
+    background-color: var(--uepb-red);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 15px;
+    border: 1px solid var(--uepb-red);
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary-red:hover {
+    background-color: var(--uepb-red-hover);
+    border-color: var(--uepb-red-hover);
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+
+  .action-text-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--uepb-red);
+    cursor: pointer;
+  }
+  .action-text-btn:hover {
+    text-decoration: underline;
+    color: var(--uepb-red-hover);
+  }
+
+  /* Seção expansível de orientações e exemplo */
+  .guide-accordion {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 12px 0;
+    margin-bottom: 26px;
+  }
+
+  .guide-summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+  }
+  .guide-summary::-webkit-details-marker {
+    display: none;
+  }
+  .guide-summary::before {
+    content: "+";
+    display: inline-block;
+    width: 16px;
+    font-weight: 700;
+    color: var(--uepb-red);
+    font-size: 15px;
+    line-height: 1;
+  }
+  .guide-accordion[open] > .guide-summary::before {
+    content: "−";
+  }
+  .guide-summary:hover {
+    color: var(--uepb-red);
+  }
+
+  .guide-content {
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .guide-block-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  table.guide-kv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.guide-kv-table th,
+  table.guide-kv-table td {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: left;
+    vertical-align: top;
+  }
+  table.guide-kv-table th {
+    width: 185px;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding-right: 14px;
+  }
+  table.guide-kv-table td {
+    color: var(--text-primary);
+  }
+
+  .scales-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+  }
+
+  table.ref-scale-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.ref-scale-table th {
+    padding: 6px 8px 6px 0;
+    border-bottom: 1px solid var(--text-primary);
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  table.ref-scale-table td {
+    padding: 6px 8px 6px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+
+  /* Subseções de matriz e tabela */
+  .doc-subsection {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .doc-subsection:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .subsection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .subsection-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .matrix-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+  }
+  .swatch-baixo { background-color: var(--matrix-low-bg); }
+  .swatch-medio { background-color: var(--matrix-med-bg); }
+  .swatch-alto { background-color: var(--matrix-high-bg); }
+
+  .matrix-scroll-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table.matrix-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: separate;
+    border-spacing: 3px;
+    table-layout: fixed;
+  }
 
   .matrix-corner-th {
-    background-color: #F0F0F0;
-    color: var(--uepb-black);
+    background-color: #FFFFFF;
+    color: var(--text-primary);
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
     text-align: center;
     vertical-align: middle;
     padding: 8px;
-    border: 1px solid var(--border-medium);
-    border-radius: 3px;
+    border: 1px solid #D4D4D4;
     width: 110px;
   }
 
@@ -601,37 +713,39 @@ const MASTER_CSS = `
     font-size: 11.5px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
     text-align: center;
     padding: 8px;
-    border-radius: 3px;
   }
 
   .matrix-col-th {
-    background-color: #F7F7F7;
-    color: var(--uepb-black);
+    background-color: #FFFFFF;
+    color: var(--text-primary);
     font-size: 12px;
     font-weight: 700;
     text-align: center;
-    padding: 8px 4px;
-    border: 1px solid var(--border-medium);
-    border-radius: 3px;
+    padding: 7px 4px;
+    border: 1px solid #D4D4D4;
     width: 17.6%;
   }
 
   .matrix-prob-th {
-    background-color: #F7F7F7;
-    color: var(--uepb-black);
-    font-size: 13px;
+    background-color: #FFFFFF;
+    color: var(--text-primary);
+    font-size: 12.5px;
     font-weight: 700;
     text-align: center;
     padding: 6px;
-    border: 1px solid var(--border-medium);
-    border-radius: 3px;
+    border: 1px solid #D4D4D4;
     width: 110px;
   }
 
-  .matrix-cell { min-height: 74px; vertical-align: middle; text-align: center; padding: 6px; border-radius: 3px; }
+  .matrix-cell {
+    min-height: 70px;
+    vertical-align: middle;
+    text-align: center;
+    padding: 6px;
+  }
   .matrix-cell.cell-baixa { background-color: var(--matrix-low-bg) !important; border: 1px solid var(--matrix-low-border) !important; }
   .matrix-cell.cell-media { background-color: var(--matrix-med-bg) !important; border: 1px solid var(--matrix-med-border) !important; }
   .matrix-cell.cell-alta { background-color: var(--matrix-high-bg) !important; border: 1px solid var(--matrix-high-border) !important; }
@@ -642,7 +756,7 @@ const MASTER_CSS = `
     align-items: center;
     justify-content: center;
     gap: 5px;
-    min-height: 54px;
+    min-height: 52px;
     width: 100%;
     padding: 2px;
   }
@@ -651,318 +765,136 @@ const MASTER_CSS = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 32px;
-    height: 26px;
+    min-width: 38px;
+    height: 24px;
     padding: 2px 7px;
     background-color: #FFFFFF;
-    color: var(--uepb-black);
-    border: 1.5px solid var(--uepb-black);
-    border-radius: 3px;
-    font-size: 12px;
-    font-weight: 800;
+    color: var(--text-primary);
+    border: 1.5px solid var(--text-primary);
+    border-radius: 2px;
+    font-size: 11.5px;
+    font-weight: 700;
     text-decoration: none;
-    cursor: pointer;
   }
-
   .risk-matrix-chip.example-chip {
     border-style: dashed;
-    border-color: var(--uepb-black);
-    background-color: #FFFFFF;
-    color: var(--uepb-black);
   }
-
   .risk-matrix-chip:hover {
     background-color: var(--uepb-red);
     color: #FFFFFF;
     border-color: var(--uepb-red);
-  }
-
-  .table-actions-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-  .btn-action-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #FFFFFF;
-    background-color: var(--uepb-red);
-    border: 1px solid var(--uepb-red);
-    padding: 6px 14px;
-    border-radius: 4px;
-    cursor: pointer;
     text-decoration: none;
   }
-  .btn-action-primary:hover { background-color: var(--uepb-red-hover); }
 
-  .btn-action-dark {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #FFFFFF;
-    background-color: var(--uepb-black);
-    border: 1px solid var(--uepb-black);
-    padding: 6px 14px;
-    border-radius: 4px;
-    cursor: pointer;
+  /* Tabela de riscos cadastrados */
+  .table-responsive-box {
+    width: 100%;
+    overflow-x: auto;
   }
-  .btn-action-dark:hover { background-color: #262626; }
 
-  .btn-action-neutral {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-secondary);
+  table.data-grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
     background-color: #FFFFFF;
-    border: 1px solid var(--border-medium);
-    padding: 6px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    text-decoration: none;
   }
-  .btn-action-neutral:hover { color: var(--uepb-red); border-color: var(--uepb-red); background-color: #FFFFFF; }
 
-  .table-responsive-box { width: 100%; overflow-x: auto; border: 1px solid var(--border-medium); border-radius: 4px; }
-  table.data-grid-table { width: 100%; border-collapse: collapse; font-size: 13px; background-color: var(--bg-surface); }
   table.data-grid-table th {
-    background-color: #F7F7F7;
-    color: var(--uepb-black);
-    font-size: 11px;
+    background-color: #FFFFFF;
+    color: var(--text-primary);
+    font-size: 11.5px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 10px 10px;
-    border-bottom: 1px solid var(--border-medium);
+    padding: 10px 10px 10px 0;
+    border-bottom: 1.5px solid var(--text-primary);
     text-align: left;
-  }
-
-  .col-id { width: 85px; text-align: center; }
-  .col-risco { min-width: 180px; }
-  .col-causa { min-width: 180px; }
-  .col-prob { width: 100px; text-align: center; }
-  .col-imp { width: 120px; text-align: center; }
-  .col-nivel { width: 85px; text-align: center; }
-  .col-resposta { min-width: 180px; }
-  .col-resp { width: 130px; }
-  .col-acoes { width: 145px; text-align: center; }
-
-  table.data-grid-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
-  table.data-grid-table tr:hover td { background-color: #F7F7F7; }
-  table.data-grid-table tr.row-draft td { background-color: #FFFDF0; }
-  table.data-grid-table tr:target td { background-color: #FEF3C7 !important; }
-
-  .origin-badge {
-    display: inline-block;
-    margin-top: 2px;
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-decoration: none;
     white-space: nowrap;
   }
-  .origin-github { color: var(--text-muted); }
-  .origin-example { color: var(--text-muted); }
 
-  .field-input-box {
-    width: 100%;
-    background-color: #FFFFFF;
-    border: 1px solid var(--border-medium);
-    border-radius: 3px;
-    padding: 6px 8px;
-    font-family: inherit;
-    font-size: 12.5px;
+  table.data-grid-table td {
+    padding: 12px 10px 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
     color: var(--text-primary);
-    line-height: 1.4;
   }
-  textarea.field-input-box { resize: vertical; min-height: 44px; }
-  select.field-select-box {
-    width: 100%;
-    background-color: #FFFFFF;
-    border: 1px solid var(--border-medium);
-    border-radius: 3px;
-    padding: 6px 8px;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
+
+  table.data-grid-table tr:target td {
+    background-color: #FEF9C3 !important;
+  }
+
+  .col-id { width: 82px; }
+  .col-risco { min-width: 170px; }
+  .col-causa { min-width: 170px; }
+  .col-prob { width: 92px; }
+  .col-imp { width: 105px; }
+  .col-nivel { width: 72px; }
+  .col-resposta { min-width: 170px; }
+  .col-resp { width: 125px; }
+  .col-acoes { width: 70px; text-align: right; }
+
+  .risk-id-code {
+    font-weight: 700;
     color: var(--text-primary);
-    cursor: pointer;
+    display: block;
+  }
+  .risk-id-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 2px;
   }
 
   .readonly-cell-text {
-    font-size: 12.5px;
-    color: var(--text-primary);
+    font-size: 13px;
+    color: var(--text-secondary);
     line-height: 1.45;
     white-space: pre-wrap;
   }
 
-  .risk-badge-level {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 3px;
-    text-align: center;
-  }
-  .badge-baixa { background-color: var(--risk-low-bg); color: var(--risk-low-text); border: 1px solid var(--risk-low-border); }
-  .badge-media { background-color: var(--risk-med-bg); color: var(--risk-med-text); border: 1px solid var(--risk-med-border); }
-  .badge-alta { background-color: var(--risk-high-bg); color: var(--risk-high-text); border: 1px solid var(--risk-high-border); }
-
-  .row-action-stack { display: flex; flex-direction: column; gap: 5px; align-items: stretch; }
-
-  .btn-row-publish {
-    background-color: var(--uepb-red);
-    color: #FFFFFF;
-    border: 1px solid var(--uepb-red);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 5px 8px;
-    border-radius: 3px;
-    cursor: pointer;
-    text-decoration: none;
-    text-align: center;
-  }
-  .btn-row-publish:hover { background-color: var(--uepb-red-hover); }
-
-  .btn-row-github {
-    background-color: #FFFFFF;
-    color: var(--uepb-black);
-    border: 1px solid var(--border-medium);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 3px;
-    text-decoration: none;
-    text-align: center;
-    display: inline-block;
-  }
-  .btn-row-github:hover { border-color: var(--uepb-red); color: var(--uepb-red); background-color: #FFFFFF; }
-
-  .btn-row-action-delete {
-    background-color: var(--risk-high-bg);
-    color: var(--risk-high-text);
-    border: 1px solid var(--risk-high-border);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 3px;
-    cursor: pointer;
-  }
-  .btn-row-action-delete:hover { background-color: #FEE2E2; }
-
-  .example-guide-box {
-    background-color: #F7F7F7;
-    border: 1px solid var(--border-medium);
-    border-radius: 4px;
-    padding: 12px 16px;
-    margin-bottom: 20px;
+  .level-text {
     font-size: 12.5px;
-  }
-  .example-guide-header {
-    font-size: 13px;
     font-weight: 700;
-    color: var(--uepb-red);
-    margin-bottom: 6px;
   }
-  table.example-guide-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  table.example-guide-table th { text-align: left; padding: 4px 8px 4px 0; color: var(--text-muted); font-weight: 600; width: 165px; }
-  table.example-guide-table td { padding: 4px 8px; color: var(--text-primary); }
+  .level-baixo { color: var(--risk-low-text); }
+  .level-medio { color: var(--risk-med-text); }
+  .level-alto { color: var(--risk-high-text); }
 
-  .scales-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 12px; }
-  .scale-col-title { font-size: 13px; font-weight: 700; color: var(--uepb-black); margin-bottom: 6px; }
-  table.ref-scale-table { width: 100%; border-collapse: collapse; font-size: 12px; border: 1px solid var(--border-medium); }
-  table.ref-scale-table th {
-    background-color: #F7F7F7;
-    color: var(--uepb-black);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 6px 10px;
-    border-bottom: 1px solid var(--border-medium);
-    text-align: left;
-  }
-  table.ref-scale-table td { padding: 6px 10px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
-
-  .modal-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-color: rgba(0, 0, 0, 0.6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    padding: 16px;
-    overflow-y: auto;
-  }
-
-  .modal-container {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-medium);
-    border-radius: 6px;
-    padding: 20px 24px;
-    max-width: 600px;
-    width: 100%;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    max-height: 92vh;
-    overflow-y: auto;
-  }
-
-  .modal-heading { font-size: 16px; font-weight: 700; color: var(--uepb-black); margin-bottom: 6px; }
-  .modal-body-text { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px; }
-
-  .modal-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-  .modal-field-full { grid-column: 1 / -1; }
-  .modal-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--uepb-black); margin-bottom: 4px; }
-
-  .modal-footer-btns { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-
+  /* Rodapé branco simples */
   .site-footer {
     background-color: #FFFFFF;
     border-top: 1px solid var(--border-subtle);
-    padding: 24px 0;
-    margin-top: 40px;
+    padding: 20px 0;
+    margin-top: 32px;
   }
+
   .site-footer-inner {
-    max-width: 1200px;
+    max-width: 1020px;
     margin: 0 auto;
     padding: 0 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--text-muted);
   }
-  .footer-left-meta strong { color: var(--uepb-black); }
-
-  .print-cell-text { display: none; }
 
   @media print {
     body { background: #FFFFFF !important; color: #111111 !important; font-size: 9pt !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    .noprint, .inst-topbar, .context-bar, .project-action-cell, .screen-only, .save-feedback-banner, .draft-warning-banner, .collab-notice, .table-actions-group, .scales-panel, .col-acoes, .origin-badge { display: none !important; }
-    .print-cell-text { display: block !important; font-size: 8pt !important; line-height: 1.3 !important; }
-    .table-responsive-box { overflow: visible !important; border: none !important; }
-    table.data-grid-table th, table.data-grid-table td { border: 1px solid #D4D4D4 !important; padding: 5px 6px !important; }
+    .noprint, .inst-topbar, .guide-accordion, .risk-section-actions, .col-acoes, .save-feedback-line { display: none !important; }
     .app-container { max-width: 100% !important; padding: 0 !important; }
+    table.data-grid-table th, table.data-grid-table td { padding: 6px !important; }
   }
 
-  @media (max-width: 860px) {
-    .project-item-row { grid-template-columns: 1fr; gap: 12px; }
-    .project-action-cell { align-items: flex-start; flex-direction: row; justify-content: space-between; }
-    .modal-form-grid { grid-template-columns: 1fr; }
+  @media (max-width: 720px) {
+    .inst-topbar-inner, .site-header-inner, .app-container, .site-footer-inner {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .uepb-logo-img { height: 60px; }
+    .brand-divider { display: none; }
+    .search-input-box { width: 100%; }
   }
 `;
 
 function generateHtml() {
   const logoSrc = loadLogoDataUri();
-  const logoTag = logoSrc
-    ? `<img src="${logoSrc}" alt="UEPB" class="uepb-logo-img">`
-    : `<span class="team-tag-pill">UEPB</span>`;
-  const firstTeamKey = Object.keys(TEAMS)[0] || 'E1';
+  const logoTag = logoSrc ? '<img src="' + logoSrc + '" alt="UEPB" class="uepb-logo-img">' : '';
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -983,38 +915,34 @@ function generateHtml() {
       Universidade Estadual da Paraíba &middot; Campus VII (Patos-PB)
     </div>
     <div class="inst-topbar-actions">
-      <button id="btn-refresh" class="topbar-btn-refresh" onclick="fetchRisksData(true)">Atualizar</button>
+      <button id="btn-refresh" class="topbar-action-link" onclick="fetchRisksData(true)">Atualizar</button>
       <span class="topbar-sep">&middot;</span>
-      <a id="topbar-new-risk-link" class="topbar-btn-refresh" href="https://github.com/${REPO_OWNER}/${REPO_NAME}/issues/new?template=registrar-risco.yml" target="_blank" rel="noopener" onclick="onIssueFormOpened()" style="text-decoration:none;">Novo Risco</a>
+      <a id="topbar-new-risk-link" class="topbar-action-link" href="https://github.com/${REPO_OWNER}/${REPO_NAME}/issues/new?template=registrar-risco.yml" target="_blank" rel="noopener" onclick="onIssueFormOpened()">Novo Risco</a>
     </div>
   </div>
 </div>
 
 <header class="site-header">
   <div class="site-header-inner">
-    <div class="brand-group">
-      <a href="index.html" title="Universidade Estadual da Paraíba">
-        ${logoTag}
-      </a>
-      <div class="brand-divider"></div>
-      <div class="brand-titles">
-        <span class="brand-discipline">${DISCIPLINE_TITLE}</span>
-        <span class="brand-sub">Matriz de Riscos &middot; ${TURMA_LABEL} &middot; 2026.2</span>
-      </div>
+    <a href="index.html" title="Universidade Estadual da Paraíba">
+      ${logoTag}
+    </a>
+    <div class="brand-divider"></div>
+    <div class="brand-titles">
+      <span class="brand-discipline">${DISCIPLINE_TITLE}</span>
+      <span class="brand-sub">Matriz de Riscos &middot; ${TURMA_LABEL} &middot; 2026.2</span>
     </div>
   </div>
 </header>
 
 <div class="app-container">
-  <div id="status-bar" style="display:none;" class="status-message"></div>
+  <div id="status-bar" style="display:none;" class="status-line"></div>
   <main id="app-content"></main>
 </div>
 
 <footer class="site-footer">
   <div class="site-footer-inner">
-    <div class="footer-left-meta">
-      Professora Rebeca Barbosa Lourenço
-    </div>
+    Professora Rebeca Barbosa Lourenço
   </div>
 </footer>
 
@@ -1022,7 +950,7 @@ function generateHtml() {
 const TURMA_LABEL = ${JSON.stringify(TURMA_LABEL)};
 const STORAGE_PREFIX = ${JSON.stringify(STORAGE_PREFIX)};
 const REPO_INFO = { owner: ${JSON.stringify(REPO_OWNER)}, repo: ${JSON.stringify(REPO_NAME)} };
-const FIRST_TEAM_KEY = ${JSON.stringify(firstTeamKey)};
+const FIRST_TEAM_KEY = ${JSON.stringify(Object.keys(TEAMS)[0])};
 
 const TEAMS = ${JSON.stringify(TEAMS, null, 2)};
 const DEFAULT_EXAMPLES = ${JSON.stringify(EXAMPLES, null, 2)};
@@ -1041,7 +969,6 @@ const MATRIX_LEVELS = {
 let allGithubRisks = [];
 let syncMeta = { source: "loading", updatedAt: null };
 let currentSelectedTeam = null;
-let pendingDeleteDraft = null;
 let lastPublishedWindowOpenedAt = 0;
 
 function cellDomId(prob, imp) {
@@ -1056,6 +983,51 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+function parseTeamMembers(raw) {
+  if (!raw || typeof raw !== "string") return [];
+  return raw.split(/,\\s*/).map(function(part) {
+    const clean = part.trim();
+    const m = clean.match(/^(.*?)\\s*\\(([^)]+)\\)\\s*$/);
+    if (m) return { nome: m[1].trim(), funcao: m[2].trim() };
+    return { nome: clean, funcao: "" };
+  }).filter(function(item) { return Boolean(item.nome); });
+}
+
+function buildResourceLinksHtml(team, detailed) {
+  const quadroUrl = team.quadro || team.projects || team.trello || "";
+  const links = [];
+
+  if (team.prototipo) {
+    const pLabel = team.prototipo.includes("figma")
+      ? "Protótipo (Figma)"
+      : (team.prototipo.includes("canva")
+        ? "Protótipo (Canva)"
+        : (team.prototipo.includes("excalidraw") ? "Protótipo (Excalidraw)" : (detailed ? "Acessar protótipo" : "Protótipo")));
+    links.push('<a href="' + escapeHtml(team.prototipo) + '" target="_blank" rel="noopener" class="doc-text-link">' + escapeHtml(pLabel) + '</a>');
+  }
+  if (quadroUrl) {
+    const bLabel = quadroUrl.includes("github")
+      ? "Quadro de tarefas (GitHub)"
+      : ((quadroUrl.includes("atlassian") || quadroUrl.includes("jira")) ? "Quadro de tarefas (Jira)" : "Quadro de tarefas (Trello)");
+    links.push('<a href="' + escapeHtml(quadroUrl) + '" target="_blank" rel="noopener" class="doc-text-link">' + escapeHtml(bLabel) + '</a>');
+  }
+  if (team.sistema) {
+    links.push('<a href="' + escapeHtml(team.sistema) + '" target="_blank" rel="noopener" class="doc-text-link">Sistema publicado</a>');
+  }
+  if (team.doc) {
+    links.push('<a href="https://github.com/' + REPO_INFO.owner + '/' + REPO_INFO.repo + '/blob/main/' + escapeHtml(team.doc) + '" target="_blank" rel="noopener" class="doc-text-link">Especificação técnica</a>');
+  }
+  if (team.form || team.formulario) {
+    links.push('<a href="' + escapeHtml(team.form || team.formulario) + '" target="_blank" rel="noopener" class="doc-text-link">Formulário de pesquisa</a>');
+  }
+
+  return links.join('<span class="doc-link-sep">&middot;</span>');
+}
+
+function formatRiskCode(indexZeroBased) {
+  return "R" + String(indexZeroBased + 1).padStart(3, "0");
 }
 
 function resolveTeamKey(rawText, titleText, labels) {
@@ -1157,7 +1129,7 @@ function formatRiskFromIssue(issue) {
   const cleanTitle = (issue.title || "").replace(/\\[Risco\\]\\s*/i, "").replace(/\\[[EP][1-9]\\]\\s*/i, "").trim();
 
   return {
-    code: "R" + issue.number,
+    code: "R" + String(issue.number).padStart(3, "0"),
     issueNumber: issue.number,
     issueUrl: issue.html_url,
     authorLogin: issue.user ? issue.user.login : "github",
@@ -1180,7 +1152,7 @@ function getTeamRisks(teamKey) {
     .filter(function(r) { return r.teamKey === teamKey; })
     .sort(function(a, b) { return new Date(a.createdAt) - new Date(b.createdAt); })
     .map(function(r, idx) {
-      return Object.assign({}, r, { code: "R" + (idx + 1) });
+      return Object.assign({}, r, { code: formatRiskCode(idx) });
     });
 
   const examples = (DEFAULT_EXAMPLES[teamKey] || []).map(function(ex, idx) {
@@ -1195,23 +1167,6 @@ function getTeamRisks(teamKey) {
     examples: examples,
     all: published.length > 0 ? published : examples
   };
-}
-
-function updateSyncPill() {
-  const pill = document.getElementById("sync-status-pill");
-  if (!pill) return;
-  const totalPub = allGithubRisks.length;
-  if (syncMeta.source === "live") {
-    pill.className = "sync-pill live";
-    pill.innerHTML = '<span class="sync-dot"></span><span>Sincronizado ao vivo (' + totalPub + (totalPub === 1 ? ' risco público' : ' riscos públicos') + ')</span>';
-  } else if (syncMeta.source === "snapshot") {
-    pill.className = "sync-pill cache";
-    const dt = syncMeta.updatedAt ? new Date(syncMeta.updatedAt).toLocaleString("pt-BR") : "cache";
-    pill.innerHTML = '<span class="sync-dot"></span><span>Via repositório (' + totalPub + ' riscos &middot; ' + dt + ')</span>';
-  } else {
-    pill.className = "sync-pill";
-    pill.innerHTML = '<span class="sync-dot"></span><span>Sincronizando...</span>';
-  }
 }
 
 async function fetchAllOpenIssuesFromApi() {
@@ -1264,12 +1219,11 @@ async function fetchRisksData(isManualClick) {
   }
 
   if (statusBar) statusBar.style.display = "none";
-  updateSyncPill();
   renderApp();
 
   if (isManualClick) {
     showSaveFeedback(loaded
-      ? "Lista de riscos atualizada com sucesso."
+      ? "Lista de riscos atualizada."
       : "Não foi possível atualizar agora. Tente novamente em instantes.");
   }
 }
@@ -1278,7 +1232,7 @@ function showSaveFeedback(message) {
   const banner = document.getElementById("save-feedback");
   if (!banner) return;
   banner.style.display = "flex";
-  banner.innerHTML = '<span>' + escapeHtml(message) + '</span><button type="button" style="background:none;border:none;cursor:pointer;font-size:16px;font-weight:bold;color:#166534;" onclick="this.parentElement.style.display=\\'none\\'">&times;</button>';
+  banner.innerHTML = '<span>' + escapeHtml(message) + '</span><button type="button" style="background:none;border:none;cursor:pointer;font-size:16px;font-weight:bold;color:#111111;" onclick="this.parentElement.style.display=\\'none\\'">&times;</button>';
   clearTimeout(window.__saveTimeout);
   window.__saveTimeout = setTimeout(function() {
     const b = document.getElementById("save-feedback");
@@ -1288,7 +1242,7 @@ function showSaveFeedback(message) {
 
 function handleSearchFilter(term) {
   const query = (term || "").toLowerCase().trim();
-  document.querySelectorAll(".project-item-row").forEach(function(row) {
+  document.querySelectorAll(".project-entry").forEach(function(row) {
     row.style.display = (!query || row.textContent.toLowerCase().includes(query)) ? "" : "none";
   });
   document.querySelectorAll("#risks-tbody tr[data-code]").forEach(function(row) {
@@ -1319,59 +1273,47 @@ function renderHomeView(container) {
   const totalProjects = keys.length;
   let html = '';
 
-  html += '<div class="directory-panel">';
-  html += '  <div class="directory-header">';
-  html += '    <span class="directory-header-title">Projetos (' + totalProjects + ')</span>';
+  html += '<section class="directory-section">';
+  html += '  <div class="directory-top">';
+  html += '    <div>';
+  html += '      <h1 class="directory-heading">Projetos <span class="directory-count">(' + totalProjects + ')</span></h1>';
+  html += '    </div>';
   html += '    <input type="text" id="uepb-search-input" class="search-input-box noprint" placeholder="Buscar projeto ou integrante..." oninput="handleSearchFilter(this.value)">';
   html += '  </div>';
-  html += '  <div class="project-directory-list">';
 
   keys.forEach(function(key) {
     const team = TEAMS[key];
-    const quadroUrl = team.quadro || team.projects || team.trello || "";
+    const members = parseTeamMembers(team.integrantes);
+    const linksHtml = buildResourceLinksHtml(team, false);
 
-    html += '  <div class="project-item-row">';
-    html += '    <div class="project-info-main">';
-    html += '      <div class="project-title-line">';
-    html += '        <span class="team-tag-pill">' + team.id + '</span>';
-    html += '        <a href="?equipe=' + team.id + '" class="project-name-link">' + escapeHtml(team.name) + '</a>';
+    html += '  <article class="project-entry">';
+    html += '    <div class="project-entry-header">';
+    html += '      <div>';
+    html += '        <span class="project-entry-id">' + escapeHtml(team.id) + '</span>';
+    html += '        <a href="?equipe=' + escapeHtml(team.id) + '" class="project-entry-title">' + escapeHtml(team.name) + '</a>';
     html += '      </div>';
-    html += '      <p class="project-scope-text">' + escapeHtml(team.description) + '</p>';
+    html += '      <a href="?equipe=' + escapeHtml(team.id) + '" class="project-entry-action noprint">Acessar matriz</a>';
     html += '    </div>';
-
-    html += '    <div class="project-team-meta">';
-    html += '      <div class="po-info-text"><span class="po-label-prefix">PO:</span>' + escapeHtml(team.po) + '</div>';
-    html += '      <div class="roster-info-text">' + escapeHtml(team.integrantes) + '</div>';
-    html += '    </div>';
-
-    html += '    <div class="project-resources-cell">';
-    if (team.prototipo) {
-      const pLabel = team.prototipo.includes("figma") ? "Figma" : (team.prototipo.includes("canva") ? "Canva" : (team.prototipo.includes("excalidraw") ? "Excalidraw" : "Protótipo"));
-      html += '      <a href="' + team.prototipo + '" target="_blank" rel="noopener" class="resource-badge-btn">Protótipo (' + pLabel + ')</a>';
+    html += '    <p class="project-entry-desc">' + escapeHtml(team.description) + '</p>';
+    html += '    <div class="project-entry-meta">';
+    html += '      <div><strong>Product Owner:</strong> ' + escapeHtml(team.po) + '</div>';
+    if (members.length > 0) {
+      html += '      <div><strong>Integrantes:</strong>';
+      html += '        <ul class="inline-members-list">';
+      members.forEach(function(m) {
+        html += '          <li>' + escapeHtml(m.nome) + (m.funcao ? ' &mdash; <span class="member-role">' + escapeHtml(m.funcao) + '</span>' : '') + '</li>';
+      });
+      html += '        </ul>';
+      html += '      </div>';
     }
-    if (quadroUrl) {
-      const bLabel = quadroUrl.includes("github") ? "GitHub" : ((quadroUrl.includes("atlassian") || quadroUrl.includes("jira")) ? "Jira" : "Trello");
-      html += '      <a href="' + quadroUrl + '" target="_blank" rel="noopener" class="resource-badge-btn">Quadro (' + bLabel + ')</a>';
-    }
-    if (team.sistema) {
-      html += '      <a href="' + team.sistema + '" target="_blank" rel="noopener" class="resource-badge-btn">Sistema Online</a>';
-    }
-    if (team.doc) {
-      html += '      <a href="https://github.com/' + REPO_INFO.owner + '/' + REPO_INFO.repo + '/blob/main/' + team.doc + '" target="_blank" rel="noopener" class="resource-badge-btn">Especificação</a>';
-    }
-    if (!team.prototipo && !quadroUrl && !team.sistema && !team.doc) {
-      html += '      <span style="font-size:11px; color:var(--text-muted);">&mdash;</span>';
+    if (linksHtml) {
+      html += '      <div class="doc-links-row noprint">' + linksHtml + '</div>';
     }
     html += '    </div>';
-
-    html += '    <div class="project-action-cell noprint">';
-    html += '      <a href="?equipe=' + team.id + '" class="btn-access-matrix">Acessar Matriz</a>';
-    html += '    </div>';
-    html += '  </div>';
+    html += '  </article>';
   });
 
-  html += '  </div>';
-  html += '</div>';
+  html += '</section>';
   container.innerHTML = html;
 }
 
@@ -1380,79 +1322,133 @@ function renderTeamView(teamKey, container) {
   const data = getTeamRisks(teamKey);
   const allRisks = data.all;
   const example = (DEFAULT_EXAMPLES[teamKey] && DEFAULT_EXAMPLES[teamKey][0]) ? DEFAULT_EXAMPLES[teamKey][0] : null;
-  const quadroUrl = team.quadro || team.projects || team.trello || "";
+  const members = parseTeamMembers(team.integrantes);
+  const linksHtml = buildResourceLinksHtml(team, true);
 
   let html = '';
 
-  html += '<div class="team-header-panel">';
-  html += '  <div class="team-top-row noprint">';
-  html += '    <a href="index.html" class="btn-back-link">Voltar para os Projetos</a>';
-  html += '    <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-action-primary" onclick="onIssueFormOpened()">Cadastrar Risco</a>';
-  html += '  </div>';
-  html += '  <h2 class="team-project-title">Projeto: ' + escapeHtml(team.name) + ' <span class="team-tag-pill">' + team.id + '</span></h2>';
-  html += '  <p class="team-project-desc">' + escapeHtml(team.description) + '</p>';
-  html += '  <div class="team-details-grid">';
-  html += '    <div class="detail-field"><strong>Product Owner:</strong> <span>' + escapeHtml(team.po) + '</span></div>';
-  html += '    <div class="detail-field"><strong>Equipe:</strong> <span>' + escapeHtml(team.integrantes) + '</span></div>';
-  if (team.prototipo || quadroUrl || team.sistema || team.doc || team.form || team.formulario) {
-    html += '    <div class="detail-field-links noprint">';
-    if (team.prototipo) {
-      html += '      <a href="' + team.prototipo + '" target="_blank" rel="noopener" class="resource-badge-btn">Acessar Protótipo</a>';
-    }
-    if (quadroUrl) {
-      html += '      <a href="' + quadroUrl + '" target="_blank" rel="noopener" class="resource-badge-btn">Quadro de Tarefas</a>';
-    }
-    if (team.sistema) {
-      html += '      <a href="' + team.sistema + '" target="_blank" rel="noopener" class="resource-badge-btn">Sistema Publicado</a>';
-    }
-    if (team.doc) {
-      html += '      <a href="https://github.com/' + REPO_INFO.owner + '/' + REPO_INFO.repo + '/blob/main/' + team.doc + '" target="_blank" rel="noopener" class="resource-badge-btn">Especificação Técnica</a>';
-    }
-    if (team.form || team.formulario) {
-      html += '      <a href="' + (team.form || team.formulario) + '" target="_blank" rel="noopener" class="resource-badge-btn">Formulário de Pesquisa</a>';
-    }
-    html += '    </div>';
-  }
-  html += '  </div>';
+  // 1. Navegação de retorno
+  html += '<div class="doc-nav-row noprint">';
+  html += '  <a href="index.html" class="back-text-link">Voltar para a listagem de projetos</a>';
   html += '</div>';
 
-  if (example) {
-    let exCls = "badge-media";
-    if (example.nivel === "Baixo") exCls = "badge-baixa";
-    if (example.nivel === "Alto") exCls = "badge-alta";
-    html += '<div class="example-guide-box noprint">';
-    html += '  <div class="example-guide-header">Exemplo de Preenchimento</div>';
-    html += '  <table class="example-guide-table"><tbody>';
-    html += '    <tr><th>Risco:</th><td>' + escapeHtml(example.risco) + '</td></tr>';
-    html += '    <tr><th>Causa e Consequência:</th><td>' + escapeHtml(example.causaConsequencia) + '</td></tr>';
-    html += '    <tr><th>Probabilidade &amp; Impacto:</th><td><strong>' + example.probabilidade + '</strong> &middot; <strong>' + example.impacto + '</strong> &nbsp; <span class="risk-badge-level ' + exCls + '">' + example.nivel + '</span></td></tr>';
-    html += '    <tr><th>Ação Preventiva:</th><td>' + escapeHtml(example.resposta) + '</td></tr>';
-    html += '  </tbody></table>';
-    html += '</div>';
-  }
+  // 2-6. Bloco contínuo de identificação do projeto, descrição, PO, integrantes e links
+  html += '<section class="project-doc-section">';
+  html += '  <div class="project-code-line">Projeto ' + escapeHtml(team.id) + '</div>';
+  html += '  <h1 class="project-heading">' + escapeHtml(team.name) + '</h1>';
+  html += '  <p class="project-desc">' + escapeHtml(team.description) + '</p>';
 
-  html += '<div class="matrix-section">';
-  html += '  <div class="matrix-section-header">';
-  html += '    <div>';
-  html += '      <h3 class="section-heading-title">Matriz de Probabilidade &times; Impacto (5x5)</h3>';
-  html += '      <p style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Distribuição dos riscos cadastrados (R1, R2...) conforme probabilidade e impacto.</p>';
+  html += '  <div class="meta-block">';
+  html += '    <span class="meta-label">Product Owner</span>';
+  html += '    <div class="meta-value">' + escapeHtml(team.po) + '</div>';
+  html += '  </div>';
+
+  html += '  <div class="meta-block">';
+  html += '    <span class="meta-label">Integrantes da equipe</span>';
+  html += '    <ul class="members-list">';
+  if (members.length > 0) {
+    members.forEach(function(m) {
+      html += '      <li><strong>' + escapeHtml(m.nome) + '</strong>' + (m.funcao ? ' &mdash; <span class="member-role">' + escapeHtml(m.funcao) + '</span>' : '') + '</li>';
+    });
+  } else {
+    html += '      <li>' + escapeHtml(team.integrantes) + '</li>';
+  }
+  html += '    </ul>';
+  html += '  </div>';
+
+  if (linksHtml) {
+    html += '  <div class="meta-block noprint">';
+    html += '    <span class="meta-label">Recursos do projeto</span>';
+    html += '    <div class="doc-links-row">' + linksHtml + '</div>';
+    html += '  </div>';
+  }
+  html += '</section>';
+
+  // 7. Gestão de riscos (título + botão alinhado à direita)
+  html += '<section class="risk-management-section">';
+  html += '  <div class="risk-section-header">';
+  html += '    <div class="risk-section-title-group">';
+  html += '      <h2 class="section-h2">Gestão de riscos</h2>';
+  html += '      <span class="risk-total-note">(' + data.published.length + (data.published.length === 1 ? ' risco cadastrado' : ' riscos cadastrados') + ')</span>';
   html += '    </div>';
-  html += '    <div class="matrix-legend-row noprint">';
-  html += '      <span class="legend-pill-item"><span class="color-dot dot-baixo"></span> Baixo</span>';
-  html += '      <span class="legend-pill-item"><span class="color-dot dot-medio"></span> Médio</span>';
-  html += '      <span class="legend-pill-item"><span class="color-dot dot-alto"></span> Alto</span>';
+  html += '    <div class="risk-section-actions noprint">';
+  html += '      <button type="button" class="action-text-btn" onclick="fetchRisksData(true)">Atualizar</button>';
+  html += '      <button type="button" class="action-text-btn" onclick="exportTeamJson(\\'' + teamKey + '\\')">Baixar JSON</button>';
+  html += '      <button type="button" class="action-text-btn" onclick="window.print()">Imprimir / PDF</button>';
+  html += '      <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-primary-red" onclick="onIssueFormOpened()">Cadastrar risco</a>';
   html += '    </div>';
   html += '  </div>';
 
-  html += '  <div class="matrix-scroll-wrapper">';
-  html += '    <table class="matrix-table"><thead>';
-  html += '      <tr><th rowspan="2" class="matrix-corner-th">Probabilidade</th><th colspan="5" class="matrix-axis-header">Impacto (Gravidade para o Projeto de Software)</th></tr>';
-  html += '      <tr>';
+  html += '  <div id="save-feedback" class="save-feedback-line" style="display:none;"></div>';
+
+  // 8. Orientações e exemplo de preenchimento (expansível e inicialmente recolhido)
+  html += '  <details class="guide-accordion noprint">';
+  html += '    <summary class="guide-summary">Orientações e exemplo de preenchimento</summary>';
+  html += '    <div class="guide-content">';
+
+  if (example) {
+    const exLvlCls = (example.nivel === "Baixo") ? "level-baixo" : ((example.nivel === "Alto") ? "level-alto" : "level-medio");
+    html += '      <div>';
+    html += '        <div class="guide-block-title">Exemplo de preenchimento</div>';
+    html += '        <table class="guide-kv-table"><tbody>';
+    html += '          <tr><th>Risco</th><td>' + escapeHtml(example.risco) + '</td></tr>';
+    html += '          <tr><th>Causa e consequência</th><td>' + escapeHtml(example.causaConsequencia) + '</td></tr>';
+    html += '          <tr><th>Probabilidade e impacto</th><td>' + escapeHtml(example.probabilidade) + ' &middot; ' + escapeHtml(example.impacto) + ' (<span class="level-text ' + exLvlCls + '">' + escapeHtml(example.nivel) + '</span>)</td></tr>';
+    html += '          <tr><th>Ação preventiva</th><td>' + escapeHtml(example.resposta) + '</td></tr>';
+    html += '          <tr><th>Responsável</th><td>' + escapeHtml(example.responsavel) + '</td></tr>';
+    html += '        </tbody></table>';
+    html += '      </div>';
+  }
+
+  html += '      <div class="scales-columns">';
+  html += '        <div>';
+  html += '          <div class="guide-block-title">Escala de Probabilidade (chance de ocorrência)</div>';
+  html += '          <table class="ref-scale-table"><thead><tr><th>Chance</th><th>Nível</th><th>Critério</th></tr></thead><tbody>';
+  html += '            <tr><td><strong>10%</strong></td><td>Muito Baixa</td><td>Incerteza mínima; equipe domina a técnica.</td></tr>';
+  html += '            <tr><td><strong>30%</strong></td><td>Baixa</td><td>Pouca probabilidade de impacto adverso.</td></tr>';
+  html += '            <tr><td><strong>50%</strong></td><td>Média</td><td>Pode ocorrer por prazos curtos ou requisitos em aberto.</td></tr>';
+  html += '            <tr><td><strong>70%</strong></td><td>Alta</td><td>Tecnologia nova ou dependência externa.</td></tr>';
+  html += '            <tr><td><strong>90%</strong></td><td>Muito Alta</td><td>Quase certeza sem mitigação imediata.</td></tr>';
+  html += '          </tbody></table>';
+  html += '        </div>';
+  html += '        <div>';
+  html += '          <div class="guide-block-title">Escala de Impacto (gravidade para o projeto)</div>';
+  html += '          <table class="ref-scale-table"><thead><tr><th>Gravidade</th><th>Efeito observado</th></tr></thead><tbody>';
+  html += '            <tr><td><strong>Muito Baixo</strong></td><td>Ajuste simples e rápido, sem atrasos.</td></tr>';
+  html += '            <tr><td><strong>Baixo</strong></td><td>Pequeno retrabalho resolvido em poucas horas.</td></tr>';
+  html += '            <tr><td><strong>Moderado</strong></td><td>Atrasa entrega parcial ou exige refatoração.</td></tr>';
+  html += '            <tr><td><strong>Alto</strong></td><td>Compromete entrega crítica ou quebra fluxo principal.</td></tr>';
+  html += '            <tr><td><strong>Muito Alto</strong></td><td>Inviabiliza a entrega ou compromete o sistema todo.</td></tr>';
+  html += '          </tbody></table>';
+  html += '        </div>';
+  html += '      </div>';
+
+  html += '    </div>';
+  html += '  </details>';
+
+  // 9. Matriz de probabilidade e impacto
+  html += '  <div class="doc-subsection">';
+  html += '    <div class="subsection-header">';
+  html += '      <div>';
+  html += '        <h3 class="section-h3">Matriz de probabilidade e impacto (5x5)</h3>';
+  html += '        <p class="subsection-note">Distribuição dos riscos cadastrados (R001, R002...) conforme probabilidade e impacto.</p>';
+  html += '      </div>';
+  html += '      <div class="matrix-legend-row noprint">';
+  html += '        <span class="legend-item"><span class="legend-swatch swatch-baixo"></span> Baixo</span>';
+  html += '        <span class="legend-item"><span class="legend-swatch swatch-medio"></span> Médio</span>';
+  html += '        <span class="legend-item"><span class="legend-swatch swatch-alto"></span> Alto</span>';
+  html += '      </div>';
+  html += '    </div>';
+
+  html += '    <div class="matrix-scroll-wrapper">';
+  html += '      <table class="matrix-table"><thead>';
+  html += '        <tr><th rowspan="2" class="matrix-corner-th">Probabilidade</th><th colspan="5" class="matrix-axis-header">Impacto (Gravidade para o Projeto de Software)</th></tr>';
+  html += '        <tr>';
   IMP_COLS.forEach(function(imp) { html += '<th class="matrix-col-th">' + imp + '</th>'; });
-  html += '      </tr></thead><tbody>';
+  html += '        </tr></thead><tbody>';
 
   PROB_ROWS.forEach(function(prob) {
-    html += '      <tr><th class="matrix-prob-th">' + prob + '</th>';
+    html += '        <tr><th class="matrix-prob-th">' + prob + '</th>';
     IMP_COLS.forEach(function(imp) {
       const level = MATRIX_LEVELS[prob][imp];
       const cls = (level === "Baixo") ? "cell-baixa" : ((level === "Alto") ? "cell-alta" : "cell-media");
@@ -1460,102 +1456,74 @@ function renderTeamView(teamKey, container) {
       html += '<td class="matrix-cell ' + cls + '"><div class="cell-chips-holder" id="' + cellDomId(prob, imp) + '">';
       cellRisks.forEach(function(r) {
         const chipCls = r.isExample ? "risk-matrix-chip example-chip" : "risk-matrix-chip";
-        html += '<a href="#row-' + r.code + '" class="' + chipCls + '" title="' + escapeHtml(r.code + ': ' + r.risco) + '"><strong>' + r.code + '</strong></a>';
+        html += '<a href="#row-' + escapeHtml(r.code) + '" class="' + chipCls + '" title="' + escapeHtml(r.code + ': ' + r.risco) + '">' + escapeHtml(r.code) + '</a>';
       });
       html += '</div></td>';
     });
-    html += '      </tr>';
+    html += '        </tr>';
   });
 
-  html += '    </tbody></table>';
-  html += '  </div>';
-  html += '</div>';
-
-  html += '<div class="table-section">';
-  html += '  <div class="table-toolbar">';
-  html += '    <div>';
-  html += '      <h3 class="section-heading-title">Registro de Riscos</h3>';
-  html += '      <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Total cadastrado: ' + data.published.length + (data.published.length === 1 ? ' risco' : ' riscos') + '</p>';
-  html += '    </div>';
-  html += '    <div class="table-actions-group noprint">';
-  html += '      <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-action-primary" onclick="onIssueFormOpened()">Cadastrar Risco</a>';
-  html += '      <button type="button" class="btn-action-neutral" onclick="fetchRisksData(true)">Atualizar</button>';
-  html += '      <button type="button" class="btn-action-neutral" onclick="exportTeamJson(\\'' + teamKey + '\\')">Baixar JSON</button>';
-  html += '      <button type="button" class="btn-action-neutral" onclick="window.print()">Imprimir / PDF</button>';
+  html += '      </tbody></table>';
   html += '    </div>';
   html += '  </div>';
 
-  html += '  <div id="save-feedback" class="save-feedback-banner" style="display:none;"></div>';
+  // 10. Registro dos riscos cadastrados
+  html += '  <div class="doc-subsection">';
+  html += '    <div class="subsection-header">';
+  html += '      <div>';
+  html += '        <h3 class="section-h3">Registro dos riscos cadastrados</h3>';
+  html += '        <p class="subsection-note">Total cadastrado: ' + data.published.length + (data.published.length === 1 ? ' risco' : ' riscos') + '</p>';
+  html += '      </div>';
+  html += '    </div>';
 
-  html += '  <div class="table-responsive-box"><table class="data-grid-table"><thead><tr>';
-  html += '    <th class="col-id">ID</th>';
-  html += '    <th class="col-risco">Risco Identificado</th>';
-  html += '    <th class="col-causa">Causa e Consequência</th>';
-  html += '    <th class="col-prob">Probabilidade</th>';
-  html += '    <th class="col-imp">Impacto</th>';
-  html += '    <th class="col-nivel">Nível</th>';
-  html += '    <th class="col-resposta">Ação Preventiva / Resposta</th>';
-  html += '    <th class="col-resp">Responsável</th>';
-  html += '    <th class="col-acoes noprint">Ações</th>';
-  html += '  </tr></thead><tbody id="risks-tbody">';
+  html += '    <div class="table-responsive-box"><table class="data-grid-table"><thead><tr>';
+  html += '      <th class="col-id">ID</th>';
+  html += '      <th class="col-risco">Risco identificado</th>';
+  html += '      <th class="col-causa">Causa e consequência</th>';
+  html += '      <th class="col-prob">Probabilidade</th>';
+  html += '      <th class="col-imp">Impacto</th>';
+  html += '      <th class="col-nivel">Nível</th>';
+  html += '      <th class="col-resposta">Ação preventiva</th>';
+  html += '      <th class="col-resp">Responsável</th>';
+  html += '      <th class="col-acoes noprint">Ações</th>';
+  html += '    </tr></thead><tbody id="risks-tbody">';
 
   if (allRisks.length === 0) {
-    html += '  <tr><td colspan="9" style="text-align:center; padding:26px; color:var(--text-muted);">';
-    html += '    Nenhum risco registrado para esta equipe ainda. Clique em <strong>Cadastrar Risco</strong> para adicionar o primeiro.';
-    html += '  </td></tr>';
+    html += '    <tr><td colspan="9" style="text-align:center; padding:24px 0; color:var(--text-muted);">';
+    html += '      Nenhum risco registrado para esta equipe ainda. Clique em <strong>Cadastrar risco</strong> para adicionar o primeiro.';
+    html += '    </td></tr>';
   } else {
     allRisks.forEach(function(r) {
       html += renderRiskRowHtml(teamKey, r);
     });
   }
 
-  html += '  </tbody></table></div>';
-  html += '</div>';
-
-  html += '<div class="scales-panel noprint">';
-  html += '  <h3 class="section-heading-title">Escalas Técnicas de Apoio à Decisão</h3>';
-  html += '  <div class="scales-columns">';
-  html += '    <div><div class="scale-col-title">Probabilidade (Chance de Ocorrência)</div>';
-  html += '      <table class="ref-scale-table"><thead><tr><th>Chance</th><th>Nível</th><th>Critério</th></tr></thead><tbody>';
-  html += '        <tr><td><strong>10%</strong></td><td>Muito Baixa</td><td>Incerteza mínima, equipe domina a técnica.</td></tr>';
-  html += '        <tr><td><strong>30%</strong></td><td>Baixa</td><td>Pouca probabilidade de impacto adverso.</td></tr>';
-  html += '        <tr><td><strong>50%</strong></td><td>Média</td><td>Pode ocorrer por prazos curtos ou requisitos em aberto.</td></tr>';
-  html += '        <tr><td><strong>70%</strong></td><td>Alta</td><td>Tecnologia nova ou dependência externa.</td></tr>';
-  html += '        <tr><td><strong>90%</strong></td><td>Muito Alta</td><td>Quase certeza sem mitigação imediata.</td></tr>';
-  html += '      </tbody></table></div>';
-  html += '    <div><div class="scale-col-title">Impacto (Gravidade para o Software)</div>';
-  html += '      <table class="ref-scale-table"><thead><tr><th>Gravidade</th><th>Efeito Observado</th></tr></thead><tbody>';
-  html += '        <tr><td><strong>Muito Baixo</strong></td><td>Ajuste cosmético e rápido, sem atrasos.</td></tr>';
-  html += '        <tr><td><strong>Baixo</strong></td><td>Pequeno retrabalho resolvido em poucas horas.</td></tr>';
-  html += '        <tr><td><strong>Moderado</strong></td><td>Atrasa entrega parcial ou exige refatoração.</td></tr>';
-  html += '        <tr><td><strong>Alto</strong></td><td>Compromete entrega crítica ou quebra fluxo principal.</td></tr>';
-  html += '        <tr><td><strong>Muito Alto</strong></td><td>Inviabiliza a entrega ou compromete o sistema todo.</td></tr>';
-  html += '      </tbody></table></div>';
+  html += '    </tbody></table></div>';
   html += '  </div>';
-  html += '</div>';
+  html += '</section>';
 
   container.innerHTML = html;
 }
 
 function renderRiskRowHtml(teamKey, r) {
-  const lvlCls = (r.nivel === "Baixo") ? "badge-baixa" : ((r.nivel === "Alto") ? "badge-alta" : "badge-media");
+  const lvlCls = (r.nivel === "Baixo") ? "level-baixo" : ((r.nivel === "Alto") ? "level-alto" : "level-medio");
   const idSub = r.isExample
-    ? '<br><span class="origin-badge origin-example">Exemplo</span>'
-    : '<br><span style="font-size:10.5px; color:var(--text-muted);">@' + escapeHtml(r.authorLogin) + '</span>';
+    ? '<span class="risk-id-meta">Exemplo</span>'
+    : '<span class="risk-id-meta">@' + escapeHtml(r.authorLogin) + '</span>';
   const actionCell = r.isExample
-    ? '<span style="font-size:11px; color:var(--text-muted);">Referência</span>'
-    : '<a href="' + escapeHtml(r.issueUrl) + '" target="_blank" rel="noopener" class="btn-row-github" title="Editar ou comentar registro">Editar</a>';
+    ? '<span class="risk-id-meta">Referência</span>'
+    : '<a href="' + escapeHtml(r.issueUrl) + '" target="_blank" rel="noopener" class="doc-text-link" title="Editar ou comentar registro">Editar</a>';
 
-  let h = '<tr id="row-' + r.code + '" data-code="' + r.code + '">';
-  h += '  <td style="text-align:center;"><strong>' + r.code + '</strong>' + idSub + '</td>';
+  let h = '<tr id="row-' + escapeHtml(r.code) + '" data-code="' + escapeHtml(r.code) + '">';
+  h += '  <td><span class="risk-id-code">' + escapeHtml(r.code) + '</span>' + idSub + '</td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.risco) + '</div></td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.causaConsequencia || '-') + '</div></td>';
-  h += '  <td style="text-align:center; vertical-align:middle;"><strong>' + escapeHtml(r.probabilidade) + '</strong></td>';
-  h += '  <td style="text-align:center; vertical-align:middle;"><strong>' + escapeHtml(r.impacto) + '</strong></td>';
-  h += '  <td style="text-align:center; vertical-align:middle;"><span class="risk-badge-level ' + lvlCls + '">' + escapeHtml(r.nivel) + '</span></td>';
+  h += '  <td><strong>' + escapeHtml(r.probabilidade) + '</strong></td>';
+  h += '  <td><strong>' + escapeHtml(r.impacto) + '</strong></td>';
+  h += '  <td><span class="level-text ' + lvlCls + '">' + escapeHtml(r.nivel) + '</span></td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.resposta || '-') + '</div></td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.responsavel || '-') + '</div></td>';
-  h += '  <td class="noprint"><div class="row-action-stack">' + actionCell + '</div></td>';
+  h += '  <td class="col-acoes noprint">' + actionCell + '</td>';
   h += '</tr>';
   return h;
 }
