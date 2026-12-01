@@ -1134,19 +1134,6 @@ function generateHtml() {
   </div>
 </div>
 
-<div id="delete-modal" class="modal-overlay" style="display:none;" onclick="if(event.target===this) closeDeleteModal()" role="dialog" aria-modal="true" aria-labelledby="modal-delete-title">
-  <div class="modal-container" style="max-width:420px;">
-    <h3 class="modal-heading" id="modal-delete-title">Remover Rascunho</h3>
-    <div id="modal-delete-desc" class="modal-body-text"></div>
-    <div class="modal-footer-btns">
-      <button type="button" class="btn-action-neutral" onclick="closeDeleteModal()">Cancelar</button>
-      <button type="button" class="btn-action-primary" onclick="confirmDeleteDraft()">Confirmar Exclusão</button>
-    </div>
-  </div>
-</div>
-
-<input type="file" id="json-import-input" accept=".json,application/json" style="display:none">
-
 <script>
 const TURMA_LABEL = ${JSON.stringify(TURMA_LABEL)};
 const STORAGE_PREFIX = ${JSON.stringify(STORAGE_PREFIX)};
@@ -1304,26 +1291,6 @@ function formatRiskFromIssue(issue) {
   };
 }
 
-function getDraftStorageKey(teamKey) {
-  return STORAGE_PREFIX + "drafts_" + teamKey;
-}
-
-function getTeamDrafts(teamKey) {
-  try {
-    const raw = localStorage.getItem(getDraftStorageKey(teamKey));
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function saveTeamDrafts(teamKey, drafts) {
-  try {
-    localStorage.setItem(getDraftStorageKey(teamKey), JSON.stringify(drafts));
-  } catch (e) {}
-}
-
 function getTeamRisks(teamKey) {
   const published = allGithubRisks
     .filter(function(r) { return r.teamKey === teamKey; })
@@ -1332,14 +1299,7 @@ function getTeamRisks(teamKey) {
       return Object.assign({}, r, { code: "R" + (idx + 1) });
     });
 
-  const drafts = getTeamDrafts(teamKey).map(function(d, idx) {
-    return Object.assign({}, d, {
-      code: "L" + (idx + 1),
-      isDraft: true
-    });
-  });
-
-  return { published: published, drafts: drafts, all: published.concat(drafts) };
+  return { published: published, drafts: [], all: published };
 }
 
 function updateSyncPill() {
@@ -1623,16 +1583,9 @@ function renderTeamView(teamKey, container) {
   html += '      <button type="button" class="btn-action-primary" onclick="openPublishModal(\\'' + teamKey + '\\')">+ Cadastrar Risco</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="fetchRisksData(true)">Atualizar</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="exportTeamJson(\\'' + teamKey + '\\')">Baixar JSON</button>';
-  html += '      <button type="button" class="btn-action-neutral" onclick="triggerImportJson(\\'' + teamKey + '\\')">Carregar JSON</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="window.print()">Imprimir / PDF</button>';
   html += '    </div>';
   html += '  </div>';
-
-  if (data.drafts.length > 0) {
-    html += '  <div class="draft-warning-banner noprint">';
-    html += '    Há ' + data.drafts.length + ' rascunho(s) importado(s) localmente. Clique em <strong>Enviar</strong> na linha correspondente para concluir o registro.';
-    html += '  </div>';
-  }
 
   html += '  <div id="save-feedback" class="save-feedback-banner" style="display:none;"></div>';
 
@@ -1684,36 +1637,10 @@ function renderTeamView(teamKey, container) {
   html += '</div>';
 
   container.innerHTML = html;
-  attachDraftListeners(teamKey);
 }
 
 function renderRiskRowHtml(teamKey, r) {
   const lvlCls = (r.nivel === "Baixo") ? "badge-baixa" : ((r.nivel === "Alto") ? "badge-alta" : "badge-media");
-
-  if (r.isDraft) {
-    let pOpts = PROB_ROWS.map(function(p) {
-      return '<option value="' + p + '"' + (r.probabilidade === p ? ' selected' : '') + '>' + p + '</option>';
-    }).join("");
-    let iOpts = IMP_COLS.map(function(i) {
-      return '<option value="' + i + '"' + (r.impacto === i ? ' selected' : '') + '>' + i + '</option>';
-    }).join("");
-
-    let h = '<tr id="row-' + r.code + '" class="row-draft" data-code="' + r.code + '" data-draft-id="' + escapeHtml(r.draftId) + '">';
-    h += '  <td style="text-align:center;"><strong>' + r.code + '</strong><br><span class="origin-badge origin-draft">Rascunho local</span></td>';
-    h += '  <td><div class="print-cell-text">' + escapeHtml(r.risco || '-') + '</div><textarea class="field-input-box draft-field screen-only" data-draft-id="' + escapeHtml(r.draftId) + '" data-field="risco" rows="2" placeholder="Descreva o risco...">' + escapeHtml(r.risco) + '</textarea></td>';
-    h += '  <td><div class="print-cell-text">' + escapeHtml(r.causaConsequencia || '-') + '</div><textarea class="field-input-box draft-field screen-only" data-draft-id="' + escapeHtml(r.draftId) + '" data-field="causaConsequencia" rows="2" placeholder="Causa e consequência...">' + escapeHtml(r.causaConsequencia) + '</textarea></td>';
-    h += '  <td style="text-align:center;"><div class="print-cell-text"><strong>' + escapeHtml(r.probabilidade) + '</strong></div><select class="field-select-box draft-field screen-only" data-draft-id="' + escapeHtml(r.draftId) + '" data-field="probabilidade">' + pOpts + '</select></td>';
-    h += '  <td style="text-align:center;"><div class="print-cell-text"><strong>' + escapeHtml(r.impacto) + '</strong></div><select class="field-select-box draft-field screen-only" data-draft-id="' + escapeHtml(r.draftId) + '" data-field="impacto">' + iOpts + '</select></td>';
-    h += '  <td style="text-align:center; vertical-align:middle;"><span class="risk-badge-level ' + lvlCls + '" id="badge-' + r.code + '">' + escapeHtml(r.nivel) + '</span></td>';
-    h += '  <td><div class="print-cell-text">' + escapeHtml(r.resposta || '-') + '</div><textarea class="field-input-box draft-field screen-only" data-draft-id="' + escapeHtml(r.draftId) + '" data-field="resposta" rows="2" placeholder="Ação preventiva...">' + escapeHtml(r.resposta) + '</textarea></td>';
-    h += '  <td><div class="print-cell-text">' + escapeHtml(r.responsavel || '-') + '</div><input type="text" class="field-input-box draft-field screen-only" data-draft-id="' + escapeHtml(r.draftId) + '" data-field="responsavel" value="' + escapeHtml(r.responsavel) + '" placeholder="Responsável..."></td>';
-    h += '  <td class="noprint"><div class="row-action-stack">';
-    h += '    <button type="button" class="btn-row-publish" onclick="publishDraftToGithub(\\'' + teamKey + '\\', \\'' + escapeHtml(r.draftId) + '\\')">Enviar</button>';
-    h += '    <button type="button" class="btn-row-action-delete" onclick="openDeleteDraftModal(\\'' + teamKey + '\\', \\'' + escapeHtml(r.draftId) + '\\', \\'' + r.code + '\\')">Excluir</button>';
-    h += '  </div></td>';
-    h += '</tr>';
-    return h;
-  }
 
   let h = '<tr id="row-' + r.code + '" data-code="' + r.code + '">';
   h += '  <td style="text-align:center;"><strong>' + r.code + '</strong><br><span style="font-size:10.5px; color:var(--text-muted);">@' + escapeHtml(r.authorLogin) + '</span></td>';
@@ -1729,68 +1656,6 @@ function renderRiskRowHtml(teamKey, r) {
   h += '  </div></td>';
   h += '</tr>';
   return h;
-}
-
-function attachDraftListeners(teamKey) {
-  document.querySelectorAll(".draft-field").forEach(function(el) {
-    const evtName = (el.tagName === "SELECT") ? "change" : "input";
-    el.addEventListener(evtName, function() {
-      const draftId = this.dataset.draftId;
-      const field = this.dataset.field;
-      const val = this.value;
-      const drafts = getTeamDrafts(teamKey);
-      const item = drafts.find(function(d) { return d.draftId === draftId; });
-      if (!item) return;
-      item[field] = val;
-      if (field === "probabilidade" || field === "impacto") {
-        item.nivel = (MATRIX_LEVELS[item.probabilidade] && MATRIX_LEVELS[item.probabilidade][item.impacto]) || "Médio";
-        saveTeamDrafts(teamKey, drafts);
-        renderApp();
-      } else {
-        saveTeamDrafts(teamKey, drafts);
-      }
-    });
-  });
-}
-
-function addDraftRow(teamKey) {
-  const drafts = getTeamDrafts(teamKey);
-  drafts.push({
-    draftId: "draft_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-    teamKey: teamKey,
-    risco: "",
-    causaConsequencia: "",
-    probabilidade: "50%",
-    impacto: "Moderado",
-    nivel: "Médio",
-    justificativa: "",
-    resposta: "",
-    responsavel: ""
-  });
-  saveTeamDrafts(teamKey, drafts);
-  renderApp();
-  showSaveFeedback("Rascunho local criado! Preencha e clique em 'Publicar no GitHub' para compartilhar com a equipe.");
-}
-
-function openDeleteDraftModal(teamKey, draftId, code) {
-  pendingDeleteDraft = { teamKey: teamKey, draftId: draftId, code: code };
-  document.getElementById("modal-delete-desc").innerHTML =
-    "Deseja remover o rascunho local <strong>" + escapeHtml(code) + "</strong> deste navegador?";
-  document.getElementById("delete-modal").style.display = "flex";
-}
-
-function closeDeleteModal() {
-  document.getElementById("delete-modal").style.display = "none";
-  pendingDeleteDraft = null;
-}
-
-function confirmDeleteDraft() {
-  if (!pendingDeleteDraft) return;
-  const { teamKey, draftId } = pendingDeleteDraft;
-  const next = getTeamDrafts(teamKey).filter(function(d) { return d.draftId !== draftId; });
-  saveTeamDrafts(teamKey, next);
-  closeDeleteModal();
-  renderApp();
 }
 
 function buildGithubIssueUrl(payload) {
@@ -1834,12 +1699,6 @@ function openPublishModal(teamKey, draftItem) {
   document.getElementById("publish-modal").style.display = "flex";
 }
 
-function publishDraftToGithub(teamKey, draftId) {
-  const draft = getTeamDrafts(teamKey).find(function(d) { return d.draftId === draftId; });
-  if (!draft) return;
-  openPublishModal(teamKey, draft);
-}
-
 function closePublishModal() {
   document.getElementById("publish-modal").style.display = "none";
 }
@@ -1877,11 +1736,6 @@ function submitPublishModal(e) {
   lastPublishedWindowOpenedAt = Date.now();
   window.open(url, "_blank", "noopener");
 
-  if (draftId) {
-    const next = getTeamDrafts(teamKey).filter(function(d) { return d.draftId !== draftId; });
-    saveTeamDrafts(teamKey, next);
-  }
-
   closePublishModal();
   renderApp();
   showSaveFeedback("Formulário aberto! Clique em 'Create' na aba aberta e aguarde alguns segundos nesta página.");
@@ -1917,48 +1771,6 @@ function exportTeamJson(teamKey) {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
-
-let pendingImportTeamKey = null;
-function triggerImportJson(teamKey) {
-  pendingImportTeamKey = teamKey;
-  const input = document.getElementById("json-import-input");
-  input.value = "";
-  input.click();
-}
-
-document.getElementById("json-import-input").addEventListener("change", function(e) {
-  const file = e.target.files && e.target.files[0];
-  if (!file || !pendingImportTeamKey) return;
-  const teamKey = pendingImportTeamKey;
-  const reader = new FileReader();
-  reader.onload = function(evt) {
-    try {
-      const parsed = JSON.parse(evt.target.result);
-      const list = Array.isArray(parsed.riscos) ? parsed.riscos : (Array.isArray(parsed) ? parsed : []);
-      const drafts = getTeamDrafts(teamKey);
-      list.forEach(function(item) {
-        drafts.push({
-          draftId: "draft_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
-          teamKey: teamKey,
-          risco: item.risco || "",
-          causaConsequencia: item.causaConsequencia || item.causa_consequencia || "",
-          probabilidade: PROB_ROWS.includes(item.probabilidade) ? item.probabilidade : "50%",
-          impacto: IMP_COLS.includes(item.impacto) ? item.impacto : "Moderado",
-          nivel: item.nivel || "Médio",
-          justificativa: item.justificativa || "",
-          resposta: item.resposta || "",
-          responsavel: item.responsavel || ""
-        });
-      });
-      saveTeamDrafts(teamKey, drafts);
-      renderApp();
-      showSaveFeedback(list.length + " risco(s) carregado(s)! Clique em 'Enviar' na linha para finalizar o cadastro.");
-    } catch (err) {
-      alert("Erro ao ler JSON: " + err.message);
-    }
-  };
-  reader.readAsText(file, "UTF-8");
-});
 
 window.addEventListener("focus", function() {
   if (lastPublishedWindowOpenedAt && (Date.now() - lastPublishedWindowOpenedAt) < 600000) {
