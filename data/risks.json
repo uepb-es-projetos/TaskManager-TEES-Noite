@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-01T20:20:41.541Z",
-  "total": 1,
+  "updatedAt": "2026-12-01T20:23:33.525Z",
+  "total": 2,
   "issues": [
+    {
+      "number": 2,
+      "title": "EX3",
+      "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nNão concluir todas as funcionalidades dentro do prazo do semestre.\n\n### Causa e consequência\n\nO backlog tem 15 itens e o prazo é curto, com a equipe dividindo o tempo com outras disciplinas e compromissos. Isso pode atrasar a entrega e deixar funcionalidades críticas incompletas.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nAlto\n\n### Justificativa da escolha\n\nRisco alto\n\n### Ação preventiva / Resposta ao risco\n\nPriorizar um MVP com os itens de prioridade Alta (BL01 a BL04, BL06 a BL08 e BL12). Deixar BL14 (Premium) e BL15 (push) por último. Fazer revisão semanal do quadro no GitHub Projects.\n\n### Responsável pelo acompanhamento\n\nThyago (PO/Fullstack)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/2",
+      "created_at": "2026-12-01T20:23:18Z",
+      "updated_at": "2026-12-01T20:23:18Z",
+      "user": {
+        "login": "thyagodnz"
+      },
+      "labels": []
+    },
     {
       "number": 1,
       "title": "EX2",
