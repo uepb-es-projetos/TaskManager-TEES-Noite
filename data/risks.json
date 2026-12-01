@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-01T20:28:47.125Z",
-  "total": 5,
+  "updatedAt": "2026-12-01T20:30:04.896Z",
+  "total": 6,
   "issues": [
+    {
+      "number": 6,
+      "title": "R6",
+      "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nFalhas nos serviços externos de e-mail (recuperação de senha) e de notificações push.\n\n### Causa e consequência\n\nDependência de terceiros, com limites do plano gratuito, configuração complexa e e-mails indo para spam. O usuário pode perder o acesso à conta (RF13) e os alertas (RF14) podem não chegar.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nModerado\n\n### Justificativa da escolha\n\nRisco médio\n\n### Ação preventiva / Resposta ao risco\n\nEscolher o serviço de e-mail e de push na primeira semana e testar o envio logo no início. Implementar a recuperação de senha antes do push. Deixar o push como funcionalidade final, com os alertas visuais dentro do app como alternativa.\n\n### Responsável pelo acompanhamento\n\nWeverton (UX/Backend)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/6",
+      "created_at": "2026-12-01T20:29:46Z",
+      "updated_at": "2026-12-01T20:29:46Z",
+      "user": {
+        "login": "thyagodnz"
+      },
+      "labels": []
+    },
     {
       "number": 5,
       "title": "R5",
