@@ -1011,7 +1011,7 @@ function generateHtml() {
     <div class="inst-topbar-actions">
       <button id="btn-refresh" class="topbar-btn-refresh" onclick="fetchRisksData(true)">Atualizar</button>
       <span class="topbar-sep">&middot;</span>
-      <a id="topbar-new-risk-link" class="topbar-btn-refresh" href="https://github.com/${REPO_OWNER}/${REPO_NAME}/issues/new?template=registrar-risco.yml" target="_blank" rel="noopener" onclick="onIssueFormOpened()" style="text-decoration:none;">+ Novo Risco</a>
+      <a id="topbar-new-risk-link" class="topbar-btn-refresh" href="https://github.com/${REPO_OWNER}/${REPO_NAME}/issues/new?template=registrar-risco.yml" target="_blank" rel="noopener" onclick="onIssueFormOpened()" style="text-decoration:none;">Novo Risco</a>
     </div>
   </div>
 </div>
@@ -1437,8 +1437,8 @@ function renderTeamView(teamKey, container) {
 
   html += '<div class="team-header-panel">';
   html += '  <div class="team-top-row noprint">';
-  html += '    <a href="index.html" class="btn-back-link">&larr; Voltar para os Projetos</a>';
-  html += '    <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-action-primary" onclick="onIssueFormOpened()">+ Cadastrar Risco</a>';
+  html += '    <a href="index.html" class="btn-back-link">Voltar para os Projetos</a>';
+  html += '    <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-action-primary" onclick="onIssueFormOpened()">Cadastrar Risco</a>';
   html += '  </div>';
   html += '  <h2 class="team-project-title">Projeto: ' + escapeHtml(team.name) + ' <span class="team-tag-pill">' + team.id + '</span></h2>';
   html += '  <p class="team-project-desc">' + escapeHtml(team.description) + '</p>';
@@ -1528,7 +1528,7 @@ function renderTeamView(teamKey, container) {
   html += '      <h3 class="section-heading-title">Registro de Riscos</h3>';
   html += '    </div>';
   html += '    <div class="table-actions-group noprint">';
-  html += '      <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-action-primary" onclick="onIssueFormOpened()">+ Cadastrar Risco</a>';
+  html += '      <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-action-primary" onclick="onIssueFormOpened()">Cadastrar Risco</a>';
   html += '      <button type="button" class="btn-action-neutral" onclick="fetchRisksData(true)">Atualizar</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="exportTeamJson(\\'' + teamKey + '\\')">Baixar JSON</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="window.print()">Imprimir / PDF</button>';
@@ -1551,7 +1551,7 @@ function renderTeamView(teamKey, container) {
 
   if (allRisks.length === 0) {
     html += '  <tr><td colspan="9" style="text-align:center; padding:26px; color:var(--text-muted);">';
-    html += '    Nenhum risco registrado para esta equipe ainda. Clique em <strong>+ Cadastrar Risco</strong> para adicionar o primeiro.';
+    html += '    Nenhum risco registrado para esta equipe ainda. Clique em <strong>Cadastrar Risco</strong> para adicionar o primeiro.';
     html += '  </td></tr>';
   } else {
     allRisks.forEach(function(r) {
