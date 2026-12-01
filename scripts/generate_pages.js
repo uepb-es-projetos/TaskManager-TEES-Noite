@@ -693,10 +693,11 @@ const MASTER_CSS = `
     cursor: pointer;
   }
 
-  .risk-matrix-chip.draft-chip {
+  .risk-matrix-chip.example-chip {
     border-style: dashed;
-    border-color: #854D0E;
-    background-color: #FEFCE8;
+    border-color: #1E40AF;
+    background-color: #EFF6FF;
+    color: #1E3A8A;
   }
 
   .risk-matrix-chip:hover {
@@ -794,7 +795,7 @@ const MASTER_CSS = `
     white-space: nowrap;
   }
   .origin-github { background-color: var(--risk-low-bg); color: var(--risk-low-text); border: 1px solid var(--risk-low-border); }
-  .origin-draft { background-color: var(--risk-med-bg); color: var(--risk-med-text); border: 1px solid var(--risk-med-border); }
+  .origin-example { background-color: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
 
   .field-input-box {
     width: 100%;
@@ -1299,7 +1300,18 @@ function getTeamRisks(teamKey) {
       return Object.assign({}, r, { code: "R" + (idx + 1) });
     });
 
-  return { published: published, drafts: [], all: published };
+  const examples = (DEFAULT_EXAMPLES[teamKey] || []).map(function(ex, idx) {
+    return Object.assign({}, ex, {
+      code: "EX" + (idx + 1),
+      isExample: true
+    });
+  });
+
+  return {
+    published: published,
+    examples: examples,
+    all: published.length > 0 ? published : examples
+  };
 }
 
 function updateSyncPill() {
@@ -1467,7 +1479,10 @@ function renderHomeView(container) {
     html += '    </div>';
 
     html += '    <div class="project-action-cell noprint">';
-    html += '      <span class="risk-count-indicator">' + pubCount + (pubCount === 1 ? ' risco' : ' riscos') + '</span>';
+    const countText = pubCount > 0
+      ? (pubCount + (pubCount === 1 ? ' risco' : ' riscos'))
+      : (data.examples.length + (data.examples.length === 1 ? ' risco (exemplo)' : ' riscos (exemplos)'));
+    html += '      <span class="risk-count-indicator">' + countText + '</span>';
     html += '      <a href="?equipe=' + team.id + '" class="btn-access-matrix">Acessar Matriz</a>';
     html += '    </div>';
     html += '  </div>';
@@ -1562,7 +1577,7 @@ function renderTeamView(teamKey, container) {
       const cellRisks = allRisks.filter(function(r) { return r.probabilidade === prob && r.impacto === imp; });
       html += '<td class="matrix-cell ' + cls + '"><div class="cell-chips-holder" id="' + cellDomId(prob, imp) + '">';
       cellRisks.forEach(function(r) {
-        const chipCls = r.isDraft ? "risk-matrix-chip draft-chip" : "risk-matrix-chip";
+        const chipCls = r.isExample ? "risk-matrix-chip example-chip" : "risk-matrix-chip";
         html += '<a href="#row-' + r.code + '" class="' + chipCls + '" title="' + escapeHtml(r.code + ': ' + r.risco) + '"><strong>' + r.code + '</strong></a>';
       });
       html += '</div></td>';
@@ -1641,9 +1656,15 @@ function renderTeamView(teamKey, container) {
 
 function renderRiskRowHtml(teamKey, r) {
   const lvlCls = (r.nivel === "Baixo") ? "badge-baixa" : ((r.nivel === "Alto") ? "badge-alta" : "badge-media");
+  const idSub = r.isExample
+    ? '<br><span class="origin-badge origin-example">Exemplo</span>'
+    : '<br><span style="font-size:10.5px; color:var(--text-muted);">@' + escapeHtml(r.authorLogin) + '</span>';
+  const actionCell = r.isExample
+    ? '<span style="font-size:11px; color:var(--text-muted);">Referência</span>'
+    : '<a href="' + escapeHtml(r.issueUrl) + '" target="_blank" rel="noopener" class="btn-row-github" title="Editar ou comentar registro">Editar</a>';
 
   let h = '<tr id="row-' + r.code + '" data-code="' + r.code + '">';
-  h += '  <td style="text-align:center;"><strong>' + r.code + '</strong><br><span style="font-size:10.5px; color:var(--text-muted);">@' + escapeHtml(r.authorLogin) + '</span></td>';
+  h += '  <td style="text-align:center;"><strong>' + r.code + '</strong>' + idSub + '</td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.risco) + '</div></td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.causaConsequencia || '-') + '</div></td>';
   h += '  <td style="text-align:center; vertical-align:middle;"><strong>' + escapeHtml(r.probabilidade) + '</strong></td>';
@@ -1651,9 +1672,7 @@ function renderRiskRowHtml(teamKey, r) {
   h += '  <td style="text-align:center; vertical-align:middle;"><span class="risk-badge-level ' + lvlCls + '">' + escapeHtml(r.nivel) + '</span></td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.resposta || '-') + '</div></td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.responsavel || '-') + '</div></td>';
-  h += '  <td class="noprint"><div class="row-action-stack">';
-  h += '    <a href="' + escapeHtml(r.issueUrl) + '" target="_blank" rel="noopener" class="btn-row-github" title="Editar ou comentar registro">Editar</a>';
-  h += '  </div></td>';
+  h += '  <td class="noprint"><div class="row-action-stack">' + actionCell + '</div></td>';
   h += '</tr>';
   return h;
 }
