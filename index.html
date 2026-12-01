@@ -918,9 +918,9 @@
     <div class="inst-topbar-actions">
       <span class="topbar-turma-badge">Turma da Noite</span>
       <span class="topbar-sep">&middot;</span>
-      <button id="btn-refresh" class="topbar-btn-refresh" onclick="fetchRisksData(true)">Atualizar Dados</button>
+      <button id="btn-refresh" class="topbar-btn-refresh" onclick="fetchRisksData(true)">Atualizar</button>
       <span class="topbar-sep">&middot;</span>
-      <button class="topbar-btn-refresh" onclick="openPublishModal(currentSelectedTeam || 'E1')">+ Cadastrar Risco (GitHub)</button>
+      <button class="topbar-btn-refresh" onclick="openPublishModal(currentSelectedTeam || 'E1')">+ Novo Risco</button>
     </div>
   </div>
 </div>
@@ -934,12 +934,11 @@
       <div class="brand-divider"></div>
       <div class="brand-titles">
         <span class="brand-discipline">Tópicos Especiais em Engenharia de Software I</span>
-        <span class="brand-sub">Painel Compartilhado de Riscos e Matriz 5x5 dos Projetos</span>
+        <span class="brand-sub">Matriz de Riscos 5x5 dos Projetos</span>
       </div>
     </div>
     <div class="header-actions noprint">
-      <span id="sync-status-pill" class="sync-pill"><span class="sync-dot"></span><span>Sincronizando...</span></span>
-      <a href="https://github.com/uepb-es-projetos/TaskManager-TEES-Noite" target="_blank" rel="noopener" class="btn-action-neutral">Repositório GitHub</a>
+      <a href="https://github.com/uepb-es-projetos/TaskManager-TEES-Noite" target="_blank" rel="noopener" class="btn-action-neutral">Repositório</a>
     </div>
   </div>
 </header>
@@ -974,9 +973,9 @@
 
 <div id="publish-modal" class="modal-overlay" style="display:none;" onclick="if(event.target===this) closePublishModal()" role="dialog" aria-modal="true" aria-labelledby="modal-publish-title">
   <div class="modal-container">
-    <h3 class="modal-heading" id="modal-publish-title">Cadastrar Novo Risco no GitHub</h3>
+    <h3 class="modal-heading" id="modal-publish-title">Cadastrar Novo Risco</h3>
     <p class="modal-body-text">
-      Preencha os campos abaixo e clique em <strong>Publicar no GitHub</strong>. Uma página do GitHub abrirá já preenchida — basta clicar no botão verde <strong>Create</strong> com a sua conta GitHub para que <strong>toda a equipe e a professora</strong> vejam imediatamente.
+      Preencha os campos abaixo e clique em <strong>Salvar Risco</strong>. Na tela seguinte, confirme clicando em <strong>Create</strong> para concluir o registro.
     </p>
     <form id="publish-form" onsubmit="submitPublishModal(event)">
       <input type="hidden" id="pub-draft-id" value="">
@@ -1031,7 +1030,7 @@
       </div>
       <div class="modal-footer-btns">
         <button type="button" class="btn-action-neutral" onclick="closePublishModal()">Cancelar</button>
-        <button type="submit" class="btn-action-primary">Publicar no GitHub (Todos Veem)</button>
+        <button type="submit" class="btn-action-primary">Salvar Risco</button>
       </div>
     </form>
   </div>
@@ -1344,7 +1343,7 @@ async function fetchRisksData(isManualClick) {
   const statusBar = document.getElementById("status-bar");
   if (isManualClick && statusBar) {
     statusBar.style.display = "block";
-    statusBar.textContent = "Atualizando riscos publicados no GitHub...";
+    statusBar.textContent = "Atualizando lista de riscos...";
   }
 
   let loaded = false;
@@ -1372,8 +1371,8 @@ async function fetchRisksData(isManualClick) {
 
   if (isManualClick) {
     showSaveFeedback(loaded
-      ? "Dados sincronizados! Todos os riscos publicados pela equipe estão visíveis."
-      : "Não foi possível consultar o GitHub agora. Tente novamente em instantes.");
+      ? "Lista de riscos atualizada com sucesso."
+      : "Não foi possível atualizar agora. Tente novamente em instantes.");
   }
 }
 
@@ -1417,11 +1416,6 @@ function renderHomeView(container) {
   const totalProjects = keys.length;
   let html = '';
 
-  html += '<div class="collab-notice noprint">';
-  html += '  <div><strong>Colaboração Compartilhada (GitHub):</strong> Qualquer integrante do grupo com conta no GitHub pode cadastrar riscos. Tudo o que for publicado aparece automaticamente para todos os colegas e para a professora.</div>';
-  html += '  <button type="button" class="btn-action-primary" onclick="openPublishModal(\'' + FIRST_TEAM_KEY + '\')">+ Cadastrar Risco (Todos Veem)</button>';
-  html += '</div>';
-
   html += '<div class="directory-panel">';
   html += '  <div class="directory-header">';
   html += '    <span class="directory-header-title">Projetos de Software Cadastrados (' + escapeHtml(TURMA_LABEL) + ')</span>';
@@ -1451,23 +1445,26 @@ function renderHomeView(container) {
 
     html += '    <div class="project-resources-cell">';
     if (team.prototipo) {
-      const pLabel = team.prototipo.includes("figma") ? "Figma" : (team.prototipo.includes("canva") ? "Canva" : "Protótipo");
+      const pLabel = team.prototipo.includes("figma") ? "Figma" : (team.prototipo.includes("canva") ? "Canva" : (team.prototipo.includes("excalidraw") ? "Excalidraw" : "Protótipo"));
       html += '      <a href="' + team.prototipo + '" target="_blank" rel="noopener" class="resource-badge-btn">Protótipo (' + pLabel + ')</a>';
     }
     if (quadroUrl) {
-      const bLabel = quadroUrl.includes("github") ? "GitHub" : "Trello";
+      const bLabel = quadroUrl.includes("github") ? "GitHub" : ((quadroUrl.includes("atlassian") || quadroUrl.includes("jira")) ? "Jira" : "Trello");
       html += '      <a href="' + quadroUrl + '" target="_blank" rel="noopener" class="resource-badge-btn">Quadro (' + bLabel + ')</a>';
+    }
+    if (team.sistema) {
+      html += '      <a href="' + team.sistema + '" target="_blank" rel="noopener" class="resource-badge-btn">Sistema Online</a>';
     }
     if (team.doc) {
       html += '      <a href="https://github.com/' + REPO_INFO.owner + '/' + REPO_INFO.repo + '/blob/main/' + team.doc + '" target="_blank" rel="noopener" class="resource-badge-btn">Especificação</a>';
     }
-    if (!team.prototipo && !quadroUrl && !team.doc) {
+    if (!team.prototipo && !quadroUrl && !team.sistema && !team.doc) {
       html += '      <span style="font-size:11px; color:var(--text-muted);">&mdash;</span>';
     }
     html += '    </div>';
 
     html += '    <div class="project-action-cell noprint">';
-    html += '      <span class="risk-count-indicator">' + pubCount + (pubCount === 1 ? ' risco publicado' : ' riscos publicados') + '</span>';
+    html += '      <span class="risk-count-indicator">' + pubCount + (pubCount === 1 ? ' risco' : ' riscos') + '</span>';
     html += '      <a href="?equipe=' + team.id + '" class="btn-access-matrix">Acessar Matriz</a>';
     html += '    </div>';
     html += '  </div>';
@@ -1490,20 +1487,23 @@ function renderTeamView(teamKey, container) {
   html += '<div class="team-header-panel">';
   html += '  <div class="team-top-row noprint">';
   html += '    <a href="index.html" class="btn-back-link">&larr; Voltar para os Projetos</a>';
-  html += '    <button type="button" class="btn-action-primary" onclick="openPublishModal(\'' + teamKey + '\')">+ Cadastrar Risco para Todos (GitHub)</button>';
+  html += '    <button type="button" class="btn-action-primary" onclick="openPublishModal(\'' + teamKey + '\')">+ Cadastrar Risco</button>';
   html += '  </div>';
   html += '  <h2 class="team-project-title">Projeto: ' + escapeHtml(team.name) + ' <span class="team-tag-pill">' + team.id + '</span></h2>';
   html += '  <p class="team-project-desc">' + escapeHtml(team.description) + '</p>';
   html += '  <div class="team-details-grid">';
   html += '    <div class="detail-field"><strong>Product Owner:</strong> <span>' + escapeHtml(team.po) + '</span></div>';
   html += '    <div class="detail-field"><strong>Equipe:</strong> <span>' + escapeHtml(team.integrantes) + '</span></div>';
-  if (team.prototipo || quadroUrl || team.doc || team.form || team.formulario) {
+  if (team.prototipo || quadroUrl || team.sistema || team.doc || team.form || team.formulario) {
     html += '    <div class="detail-field-links noprint">';
     if (team.prototipo) {
       html += '      <a href="' + team.prototipo + '" target="_blank" rel="noopener" class="resource-badge-btn">Acessar Protótipo</a>';
     }
     if (quadroUrl) {
       html += '      <a href="' + quadroUrl + '" target="_blank" rel="noopener" class="resource-badge-btn">Quadro de Tarefas</a>';
+    }
+    if (team.sistema) {
+      html += '      <a href="' + team.sistema + '" target="_blank" rel="noopener" class="resource-badge-btn">Sistema Publicado</a>';
     }
     if (team.doc) {
       html += '      <a href="https://github.com/' + REPO_INFO.owner + '/' + REPO_INFO.repo + '/blob/main/' + team.doc + '" target="_blank" rel="noopener" class="resource-badge-btn">Especificação Técnica</a>';
@@ -1521,7 +1521,7 @@ function renderTeamView(teamKey, container) {
     if (example.nivel === "Baixo") exCls = "badge-baixa";
     if (example.nivel === "Alto") exCls = "badge-alta";
     html += '<div class="example-guide-box noprint">';
-    html += '  <div class="example-guide-header">Exemplo Didático de Risco (Referência — não entra na sua matriz)</div>';
+    html += '  <div class="example-guide-header">Exemplo Didático de Risco (Referência)</div>';
     html += '  <table class="example-guide-table"><tbody>';
     html += '    <tr><th>Risco:</th><td>' + escapeHtml(example.risco) + '</td></tr>';
     html += '    <tr><th>Causa e Consequência:</th><td>' + escapeHtml(example.causaConsequencia) + '</td></tr>';
@@ -1535,7 +1535,7 @@ function renderTeamView(teamKey, container) {
   html += '  <div class="matrix-section-header">';
   html += '    <div>';
   html += '      <h3 class="section-heading-title">Matriz de Probabilidade &times; Impacto (5x5)</h3>';
-  html += '      <p style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Os riscos publicados no GitHub (R1, R2...) ficam visíveis para toda a equipe e para a professora.</p>';
+  html += '      <p style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Distribuição dos riscos cadastrados (R1, R2...) conforme probabilidade e impacto.</p>';
   html += '    </div>';
   html += '    <div class="matrix-legend-row noprint">';
   html += '      <span class="legend-pill-item"><span class="color-dot dot-baixo"></span> Baixo</span>';
@@ -1574,12 +1574,10 @@ function renderTeamView(teamKey, container) {
   html += '<div class="table-section">';
   html += '  <div class="table-toolbar">';
   html += '    <div>';
-  html += '      <h3 class="section-heading-title">Registro Compartilhado de Riscos</h3>';
-  html += '      <p style="font-size:12.5px; color:var(--text-muted); margin-top:2px;">Qualquer integrante da equipe pode adicionar riscos usando sua própria conta do GitHub.</p>';
+  html += '      <h3 class="section-heading-title">Registro de Riscos</h3>';
   html += '    </div>';
   html += '    <div class="table-actions-group noprint">';
-  html += '      <button type="button" class="btn-action-primary" onclick="openPublishModal(\'' + teamKey + '\')">+ Cadastrar Risco (Todos Veem)</button>';
-  html += '      <button type="button" class="btn-action-dark" onclick="addDraftRow(\'' + teamKey + '\')">+ Rascunho Local</button>';
+  html += '      <button type="button" class="btn-action-primary" onclick="openPublishModal(\'' + teamKey + '\')">+ Cadastrar Risco</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="fetchRisksData(true)">Atualizar</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="exportTeamJson(\'' + teamKey + '\')">Baixar JSON</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="triggerImportJson(\'' + teamKey + '\')">Carregar JSON</button>';
@@ -1589,7 +1587,7 @@ function renderTeamView(teamKey, container) {
 
   if (data.drafts.length > 0) {
     html += '  <div class="draft-warning-banner noprint">';
-    html += '    Atenção: você possui ' + data.drafts.length + ' rascunho(s) local(is) salvo(s) apenas neste navegador. Seus colegas e a professora ainda NÃO veem esses itens — clique em <strong>Publicar no GitHub</strong> na linha correspondente para enviar!';
+    html += '    Há ' + data.drafts.length + ' rascunho(s) importado(s) localmente. Clique em <strong>Enviar</strong> na linha correspondente para concluir o registro.';
     html += '  </div>';
   }
 
@@ -1609,7 +1607,7 @@ function renderTeamView(teamKey, container) {
 
   if (allRisks.length === 0) {
     html += '  <tr><td colspan="9" style="text-align:center; padding:26px; color:var(--text-muted);">';
-    html += '    Nenhum risco publicado para esta equipe ainda. Clique em <strong>+ Cadastrar Risco (Todos Veem)</strong> para registrar o primeiro risco no GitHub.';
+    html += '    Nenhum risco registrado para esta equipe ainda. Clique em <strong>+ Cadastrar Risco</strong> para adicionar o primeiro.';
     html += '  </td></tr>';
   } else {
     allRisks.forEach(function(r) {
@@ -1667,7 +1665,7 @@ function renderRiskRowHtml(teamKey, r) {
     h += '  <td><div class="print-cell-text">' + escapeHtml(r.resposta || '-') + '</div><textarea class="field-input-box draft-field screen-only" data-draft-id="' + escapeHtml(r.draftId) + '" data-field="resposta" rows="2" placeholder="Ação preventiva...">' + escapeHtml(r.resposta) + '</textarea></td>';
     h += '  <td><div class="print-cell-text">' + escapeHtml(r.responsavel || '-') + '</div><input type="text" class="field-input-box draft-field screen-only" data-draft-id="' + escapeHtml(r.draftId) + '" data-field="responsavel" value="' + escapeHtml(r.responsavel) + '" placeholder="Responsável..."></td>';
     h += '  <td class="noprint"><div class="row-action-stack">';
-    h += '    <button type="button" class="btn-row-publish" onclick="publishDraftToGithub(\'' + teamKey + '\', \'' + escapeHtml(r.draftId) + '\')">Publicar no GitHub</button>';
+    h += '    <button type="button" class="btn-row-publish" onclick="publishDraftToGithub(\'' + teamKey + '\', \'' + escapeHtml(r.draftId) + '\')">Enviar</button>';
     h += '    <button type="button" class="btn-row-action-delete" onclick="openDeleteDraftModal(\'' + teamKey + '\', \'' + escapeHtml(r.draftId) + '\', \'' + r.code + '\')">Excluir</button>';
     h += '  </div></td>';
     h += '</tr>';
@@ -1675,7 +1673,7 @@ function renderRiskRowHtml(teamKey, r) {
   }
 
   let h = '<tr id="row-' + r.code + '" data-code="' + r.code + '">';
-  h += '  <td style="text-align:center;"><strong>' + r.code + '</strong><br><a href="' + escapeHtml(r.issueUrl) + '" target="_blank" rel="noopener" class="origin-badge origin-github" title="Issue #' + r.issueNumber + ' por @' + escapeHtml(r.authorLogin) + '">GitHub #' + r.issueNumber + '<br>@' + escapeHtml(r.authorLogin) + '</a></td>';
+  h += '  <td style="text-align:center;"><strong>' + r.code + '</strong><br><span style="font-size:10.5px; color:var(--text-muted);">@' + escapeHtml(r.authorLogin) + '</span></td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.risco) + '</div></td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.causaConsequencia || '-') + '</div></td>';
   h += '  <td style="text-align:center; vertical-align:middle;"><strong>' + escapeHtml(r.probabilidade) + '</strong></td>';
@@ -1684,7 +1682,7 @@ function renderRiskRowHtml(teamKey, r) {
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.resposta || '-') + '</div></td>';
   h += '  <td><div class="readonly-cell-text">' + escapeHtml(r.responsavel || '-') + '</div></td>';
   h += '  <td class="noprint"><div class="row-action-stack">';
-  h += '    <a href="' + escapeHtml(r.issueUrl) + '" target="_blank" rel="noopener" class="btn-row-github" title="Abrir Issue no GitHub para editar, comentar ou fechar">Abrir no GitHub</a>';
+  h += '    <a href="' + escapeHtml(r.issueUrl) + '" target="_blank" rel="noopener" class="btn-row-github" title="Editar ou comentar registro">Editar</a>';
   h += '  </div></td>';
   h += '</tr>';
   return h;
@@ -1843,7 +1841,7 @@ function submitPublishModal(e) {
 
   closePublishModal();
   renderApp();
-  showSaveFeedback("Página do GitHub aberta! Clique em 'Create' lá no GitHub e volte para esta aba — a matriz será atualizada automaticamente.");
+  showSaveFeedback("Formulário aberto! Clique em 'Create' na aba aberta e aguarde alguns segundos nesta página.");
 }
 
 function exportTeamJson(teamKey) {
@@ -1911,7 +1909,7 @@ document.getElementById("json-import-input").addEventListener("change", function
       });
       saveTeamDrafts(teamKey, drafts);
       renderApp();
-      showSaveFeedback(list.length + " risco(s) carregado(s) como rascunho local! Clique em 'Publicar no GitHub' para compartilhar.");
+      showSaveFeedback(list.length + " risco(s) carregado(s)! Clique em 'Enviar' na linha para finalizar o cadastro.");
     } catch (err) {
       alert("Erro ao ler JSON: " + err.message);
     }
