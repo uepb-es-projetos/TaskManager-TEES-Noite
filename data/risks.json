@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-01T20:24:59.006Z",
-  "total": 3,
+  "updatedAt": "2026-12-01T20:27:10.620Z",
+  "total": 4,
   "issues": [
+    {
+      "number": 4,
+      "title": "EX5",
+      "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nDesalinhamento entre frontend e backend na integração da API.\n\n### Causa e consequência\n\nFalta de um contrato de API documentado e de comunicação constante entre as camadas. Isso gera erros de integração, campos incompatíveis e retrabalho.\n\n### Probabilidade (Chance de acontecer)\n\n50%\n\n### Impacto (Gravidade para o projeto)\n\nModerado\n\n### Justificativa da escolha\n\nRisco médio\n\n### Ação preventiva / Resposta ao risco\n\nDocumentar os endpoints (rota, entrada, saída) antes de implementar. Usar dados fictícios (mock) no frontend até a API ficar pronta. Reunião rápida de alinhamento a cada semana.\n\n### Responsável pelo acompanhamento\n\nWeverton (UX/Backend)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/4",
+      "created_at": "2026-12-01T20:26:49Z",
+      "updated_at": "2026-12-01T20:26:49Z",
+      "user": {
+        "login": "thyagodnz"
+      },
+      "labels": []
+    },
     {
       "number": 3,
       "title": "EX4",
