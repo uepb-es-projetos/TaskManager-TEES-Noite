@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-01T20:31:30.929Z",
-  "total": 7,
+  "updatedAt": "2026-12-01T20:33:11.604Z",
+  "total": 8,
   "issues": [
+    {
+      "number": 8,
+      "title": "R8",
+      "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nTestes insuficientes, com bugs descobertos só no final.\n\n### Causa e consequência\n\nTestes feitos apenas no fim do desenvolvimento podem gerar falhas na entrega e correções corridas.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nModerado\n\n### Justificativa da escolha\n\nRisco médio\n\n### Ação preventiva / Resposta ao risco\n\nTestar cada funcionalidade assim que ficar pronta, com um checklist de aceite por User Story. Todos os integrantes testam o fluxo principal antes de cada entrega. Registrar os bugs como issues no GitHub.\n\n### Responsável pelo acompanhamento\n\nArthur Henrique (Documentação/QA)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/8",
+      "created_at": "2026-12-01T20:32:55Z",
+      "updated_at": "2026-12-01T20:32:55Z",
+      "user": {
+        "login": "thyagodnz"
+      },
+      "labels": []
+    },
     {
       "number": 7,
       "title": "R7",
