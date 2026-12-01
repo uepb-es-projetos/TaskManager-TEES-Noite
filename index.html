@@ -915,7 +915,7 @@
     <div class="inst-topbar-actions">
       <button id="btn-refresh" class="topbar-btn-refresh" onclick="fetchRisksData(true)">Atualizar</button>
       <span class="topbar-sep">&middot;</span>
-      <button class="topbar-btn-refresh" onclick="openPublishModal(currentSelectedTeam || 'E1')">+ Novo Risco</button>
+      <a id="topbar-new-risk-link" class="topbar-btn-refresh" href="https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/new?template=registrar-risco.yml" target="_blank" rel="noopener" onclick="onIssueFormOpened()" style="text-decoration:none;">+ Novo Risco</a>
     </div>
   </div>
 </div>
@@ -966,71 +966,6 @@
     </div>
   </div>
 </footer>
-
-<div id="publish-modal" class="modal-overlay" style="display:none;" onclick="if(event.target===this) closePublishModal()" role="dialog" aria-modal="true" aria-labelledby="modal-publish-title">
-  <div class="modal-container">
-    <h3 class="modal-heading" id="modal-publish-title">Cadastrar Novo Risco</h3>
-    <p class="modal-body-text">
-      Preencha os campos abaixo e clique em <strong>Salvar Risco</strong>. Na tela seguinte, confirme clicando em <strong>Create</strong> para concluir o registro.
-    </p>
-    <form id="publish-form" onsubmit="submitPublishModal(event)">
-      <input type="hidden" id="pub-draft-id" value="">
-      <div class="modal-form-grid">
-        <div class="modal-field-full">
-          <label class="modal-label" for="pub-equipe">Equipe / Projeto</label>
-          <select id="pub-equipe" class="field-select-box" required></select>
-        </div>
-        <div class="modal-field-full">
-          <label class="modal-label" for="pub-risco">Risco (O que pode dar errado)</label>
-          <textarea id="pub-risco" class="field-input-box" rows="2" required placeholder="Descreva o risco identificado..."></textarea>
-        </div>
-        <div class="modal-field-full">
-          <label class="modal-label" for="pub-causa">Causa e Consequência</label>
-          <textarea id="pub-causa" class="field-input-box" rows="2" required placeholder="Por que pode acontecer e qual impacto gera no projeto?"></textarea>
-        </div>
-        <div>
-          <label class="modal-label" for="pub-prob">Probabilidade (Chance)</label>
-          <select id="pub-prob" class="field-select-box" onchange="updatePublishPreview()" required>
-            <option value="10%">10% (Muito baixa)</option>
-            <option value="30%">30% (Baixa)</option>
-            <option value="50%" selected>50% (Média)</option>
-            <option value="70%">70% (Alta)</option>
-            <option value="90%">90% (Muito alta)</option>
-          </select>
-        </div>
-        <div>
-          <label class="modal-label" for="pub-imp">Impacto (Gravidade)</label>
-          <select id="pub-imp" class="field-select-box" onchange="updatePublishPreview()" required>
-            <option value="Muito Baixo">Muito Baixo</option>
-            <option value="Baixo">Baixo</option>
-            <option value="Moderado" selected>Moderado</option>
-            <option value="Alto">Alto</option>
-            <option value="Muito Alto">Muito Alto</option>
-          </select>
-        </div>
-        <div class="modal-field-full" style="font-size:12px;">
-          Nível calculado automaticamente: <span id="pub-nivel-preview" class="risk-badge-level badge-media">Médio</span>
-        </div>
-        <div class="modal-field-full">
-          <label class="modal-label" for="pub-justificativa">Justificativa da escolha</label>
-          <textarea id="pub-justificativa" class="field-input-box" rows="2" required placeholder="Explique o motivo da probabilidade e do impacto escolhidos."></textarea>
-        </div>
-        <div class="modal-field-full">
-          <label class="modal-label" for="pub-resposta">Ação Preventiva / Resposta ao Risco</label>
-          <textarea id="pub-resposta" class="field-input-box" rows="2" required placeholder="O que a equipe vai fazer para evitar ou mitigar esse risco?"></textarea>
-        </div>
-        <div class="modal-field-full">
-          <label class="modal-label" for="pub-responsavel">Responsável pelo Acompanhamento</label>
-          <input type="text" id="pub-responsavel" class="field-input-box" required placeholder="Nome ou função do responsável na equipe">
-        </div>
-      </div>
-      <div class="modal-footer-btns">
-        <button type="button" class="btn-action-neutral" onclick="closePublishModal()">Cancelar</button>
-        <button type="submit" class="btn-action-primary">Salvar Risco</button>
-      </div>
-    </form>
-  </div>
-</div>
 
 <script>
 const TURMA_LABEL = "Turma da Noite";
@@ -1368,6 +1303,11 @@ function renderApp() {
   const rawEq = params.get("equipe") ? params.get("equipe").toUpperCase() : null;
   currentSelectedTeam = (rawEq && TEAMS[rawEq]) ? rawEq : null;
 
+  const topbarLink = document.getElementById("topbar-new-risk-link");
+  if (topbarLink) {
+    topbarLink.href = buildNewIssueUrl(currentSelectedTeam);
+  }
+
   const container = document.getElementById("app-content");
   if (currentSelectedTeam) {
     renderTeamView(currentSelectedTeam, container);
@@ -1455,7 +1395,7 @@ function renderTeamView(teamKey, container) {
   html += '<div class="team-header-panel">';
   html += '  <div class="team-top-row noprint">';
   html += '    <a href="index.html" class="btn-back-link">&larr; Voltar para os Projetos</a>';
-  html += '    <button type="button" class="btn-action-primary" onclick="openPublishModal(\'' + teamKey + '\')">+ Cadastrar Risco</button>';
+  html += '    <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-action-primary" onclick="onIssueFormOpened()">+ Cadastrar Risco</a>';
   html += '  </div>';
   html += '  <h2 class="team-project-title">Projeto: ' + escapeHtml(team.name) + ' <span class="team-tag-pill">' + team.id + '</span></h2>';
   html += '  <p class="team-project-desc">' + escapeHtml(team.description) + '</p>';
@@ -1545,7 +1485,7 @@ function renderTeamView(teamKey, container) {
   html += '      <h3 class="section-heading-title">Registro de Riscos</h3>';
   html += '    </div>';
   html += '    <div class="table-actions-group noprint">';
-  html += '      <button type="button" class="btn-action-primary" onclick="openPublishModal(\'' + teamKey + '\')">+ Cadastrar Risco</button>';
+  html += '      <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-action-primary" onclick="onIssueFormOpened()">+ Cadastrar Risco</a>';
   html += '      <button type="button" class="btn-action-neutral" onclick="fetchRisksData(true)">Atualizar</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="exportTeamJson(\'' + teamKey + '\')">Baixar JSON</button>';
   html += '      <button type="button" class="btn-action-neutral" onclick="window.print()">Imprimir / PDF</button>';
@@ -1627,87 +1567,18 @@ function renderRiskRowHtml(teamKey, r) {
   return h;
 }
 
-function buildGithubIssueUrl(payload) {
-  const team = TEAMS[payload.teamKey] || TEAMS[FIRST_TEAM_KEY];
-  const titleSummary = (payload.risco || "Novo risco").trim().slice(0, 70);
-  const title = "[" + team.id + "] " + titleSummary;
-
-  const params = new URLSearchParams({
-    template: "registrar-risco.yml",
-    title: title,
-    equipe: team.issueOption || team.id,
-    risco: payload.risco || "",
-    causa_consequencia: payload.causaConsequencia || "",
-    probabilidade: payload.probabilidade || "50%",
-    impacto: payload.impacto || "Moderado",
-    justificativa: payload.justificativa || ("Classificação " + (payload.nivel || "Médio") + " conforme matriz 5x5."),
-    resposta: payload.resposta || "",
-    responsavel: payload.responsavel || ""
-  });
-
+function buildNewIssueUrl(teamKey) {
+  const team = teamKey && TEAMS[teamKey] ? TEAMS[teamKey] : null;
+  const params = new URLSearchParams({ template: "registrar-risco.yml" });
+  if (team) {
+    params.set("equipe", team.issueOption || team.id);
+    params.set("title", "[" + team.id + "] ");
+  }
   return "https://github.com/" + REPO_INFO.owner + "/" + REPO_INFO.repo + "/issues/new?" + params.toString();
 }
 
-function openPublishModal(teamKey, draftItem) {
-  const select = document.getElementById("pub-equipe");
-  select.innerHTML = Object.keys(TEAMS).map(function(k) {
-    const label = TEAMS[k].issueOption || (TEAMS[k].id + " - " + TEAMS[k].name);
-    return '<option value="' + k + '"' + (k === teamKey ? ' selected' : '') + '>' + escapeHtml(label) + '</option>';
-  }).join("");
-
-  document.getElementById("pub-draft-id").value = draftItem ? draftItem.draftId : "";
-  document.getElementById("pub-risco").value = draftItem ? (draftItem.risco || "") : "";
-  document.getElementById("pub-causa").value = draftItem ? (draftItem.causaConsequencia || "") : "";
-  document.getElementById("pub-prob").value = draftItem ? (draftItem.probabilidade || "50%") : "50%";
-  document.getElementById("pub-imp").value = draftItem ? (draftItem.impacto || "Moderado") : "Moderado";
-  document.getElementById("pub-justificativa").value = draftItem ? (draftItem.justificativa || "") : "";
-  document.getElementById("pub-resposta").value = draftItem ? (draftItem.resposta || "") : "";
-  document.getElementById("pub-responsavel").value = draftItem ? (draftItem.responsavel || "") : "";
-
-  updatePublishPreview();
-  document.getElementById("publish-modal").style.display = "flex";
-}
-
-function closePublishModal() {
-  document.getElementById("publish-modal").style.display = "none";
-}
-
-function updatePublishPreview() {
-  const prob = document.getElementById("pub-prob").value;
-  const imp = document.getElementById("pub-imp").value;
-  const nivel = (MATRIX_LEVELS[prob] && MATRIX_LEVELS[prob][imp]) ? MATRIX_LEVELS[prob][imp] : "Médio";
-  const badge = document.getElementById("pub-nivel-preview");
-  badge.textContent = nivel;
-  badge.className = "risk-badge-level " + (nivel === "Baixo" ? "badge-baixa" : (nivel === "Alto" ? "badge-alta" : "badge-media"));
-}
-
-function submitPublishModal(e) {
-  e.preventDefault();
-  const teamKey = document.getElementById("pub-equipe").value;
-  const draftId = document.getElementById("pub-draft-id").value;
-  const prob = document.getElementById("pub-prob").value;
-  const imp = document.getElementById("pub-imp").value;
-  const nivel = (MATRIX_LEVELS[prob] && MATRIX_LEVELS[prob][imp]) ? MATRIX_LEVELS[prob][imp] : "Médio";
-
-  const payload = {
-    teamKey: teamKey,
-    risco: document.getElementById("pub-risco").value.trim(),
-    causaConsequencia: document.getElementById("pub-causa").value.trim(),
-    probabilidade: prob,
-    impacto: imp,
-    nivel: nivel,
-    justificativa: document.getElementById("pub-justificativa").value.trim(),
-    resposta: document.getElementById("pub-resposta").value.trim(),
-    responsavel: document.getElementById("pub-responsavel").value.trim()
-  };
-
-  const url = buildGithubIssueUrl(payload);
+function onIssueFormOpened() {
   lastPublishedWindowOpenedAt = Date.now();
-  window.open(url, "_blank", "noopener");
-
-  closePublishModal();
-  renderApp();
-  showSaveFeedback("Formulário aberto! Clique em 'Create' na aba aberta e aguarde alguns segundos nesta página.");
 }
 
 function exportTeamJson(teamKey) {
