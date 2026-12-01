@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-01T20:23:33.525Z",
-  "total": 2,
+  "updatedAt": "2026-12-01T20:24:59.006Z",
+  "total": 3,
   "issues": [
+    {
+      "number": 3,
+      "title": "EX4",
+      "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nDificuldade da equipe com as tecnologias escolhidas.\n\n### Causa e consequência\n\nParte da equipe tem pouca experiência com a stack, como Firebase/Supabase e desenvolvimento mobile. Isso gera retrabalho, bugs e atraso nas tarefas.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nModerado\n\n### Justificativa da escolha\n\nRisco médio\n\n### Ação preventiva / Resposta ao risco\n\nDefinir a stack final logo no início. Fazer uma prova de conceito simples (login + salvar uma despesa) antes do desenvolvimento completo. Compartilhar tutoriais e fazer pareamento entre quem domina e quem está aprendendo.\n\n### Responsável pelo acompanhamento\n\nThyago (PO/Fullstack)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/3",
+      "created_at": "2026-12-01T20:24:44Z",
+      "updated_at": "2026-12-01T20:24:44Z",
+      "user": {
+        "login": "thyagodnz"
+      },
+      "labels": []
+    },
     {
       "number": 2,
       "title": "EX3",
