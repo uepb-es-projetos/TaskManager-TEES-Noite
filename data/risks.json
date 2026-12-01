@@ -1,6 +1,6 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-01T20:35:21.780Z",
+  "updatedAt": "2026-12-01T20:35:53.874Z",
   "total": 10,
   "issues": [
     {
@@ -89,11 +89,11 @@
     },
     {
       "number": 3,
-      "title": "EX4",
+      "title": "R3",
       "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nDificuldade da equipe com as tecnologias escolhidas.\n\n### Causa e consequência\n\nParte da equipe tem pouca experiência com a stack, como Firebase/Supabase e desenvolvimento mobile. Isso gera retrabalho, bugs e atraso nas tarefas.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nModerado\n\n### Justificativa da escolha\n\nRisco médio\n\n### Ação preventiva / Resposta ao risco\n\nDefinir a stack final logo no início. Fazer uma prova de conceito simples (login + salvar uma despesa) antes do desenvolvimento completo. Compartilhar tutoriais e fazer pareamento entre quem domina e quem está aprendendo.\n\n### Responsável pelo acompanhamento\n\nThyago (PO/Fullstack)",
       "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/3",
       "created_at": "2026-12-01T20:24:44Z",
-      "updated_at": "2026-12-01T20:24:44Z",
+      "updated_at": "2026-12-01T20:35:50Z",
       "user": {
         "login": "thyagodnz"
       },
@@ -101,11 +101,11 @@
     },
     {
       "number": 2,
-      "title": "EX3",
+      "title": "R2",
       "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nNão concluir todas as funcionalidades dentro do prazo do semestre.\n\n### Causa e consequência\n\nO backlog tem 15 itens e o prazo é curto, com a equipe dividindo o tempo com outras disciplinas e compromissos. Isso pode atrasar a entrega e deixar funcionalidades críticas incompletas.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nAlto\n\n### Justificativa da escolha\n\nRisco alto\n\n### Ação preventiva / Resposta ao risco\n\nPriorizar um MVP com os itens de prioridade Alta (BL01 a BL04, BL06 a BL08 e BL12). Deixar BL14 (Premium) e BL15 (push) por último. Fazer revisão semanal do quadro no GitHub Projects.\n\n### Responsável pelo acompanhamento\n\nThyago (PO/Fullstack)",
       "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/2",
       "created_at": "2026-12-01T20:23:18Z",
-      "updated_at": "2026-12-01T20:23:18Z",
+      "updated_at": "2026-12-01T20:35:42Z",
       "user": {
         "login": "thyagodnz"
       },
@@ -113,11 +113,11 @@
     },
     {
       "number": 1,
-      "title": "EX2",
+      "title": "R1",
       "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nAtraso no registro manual das despesas diárias pelo usuário\n\n### Causa e consequência\n\nProcesso de cadastro com muitas etapas pode desmotivar o usuário a manter os registros em dia, comprometendo a precisão do saldo e dos relatórios.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nModerado\n\n### Justificativa da escolha\n\nteste\n\n### Ação preventiva / Resposta ao risco\n\nGarantir o fluxo rápido de adição de receitas e despesas em até 3 cliques, com valores e categorias predefinidas.\n\n### Responsável pelo acompanhamento\n\nAna Luiza (UX/Frontend) e Thyago (PO/Fullstack)",
       "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/1",
       "created_at": "2026-12-01T20:20:25Z",
-      "updated_at": "2026-12-01T20:20:25Z",
+      "updated_at": "2026-12-01T20:35:32Z",
       "user": {
         "login": "thyagodnz"
       },
