@@ -34,32 +34,30 @@ const REPO_CONFIG = {
   "examples": {
     "E1": [
       {
-        "code": "R1",
+        "code": "EX1",
         "teamKey": "E1",
-        "risco": "Inconsistência no registro de frequência duplicada ou descontinuada",
-        "causaConsequencia": "Falta de validação de duplicidade por aluno e data no diário de classe. Pode gerar conflito nos relatórios de faltas e notas bimestrais.",
+        "risco": "Professor salvar duas vezes a chamada da mesma turma no mesmo dia por clique duplo",
+        "causaConsequencia": "Se o botão de salvar não travar ou o banco aceitar registro repetido, a frequência dos alunos fica duplicada no relatório.",
         "probabilidade": "50%",
         "impacto": "Alto",
         "nivel": "Alto",
-        "resposta": "Implementar regra de integridade no backend e no banco impedindo gravação de frequência duplicada para o mesmo aluno na mesma data e período.",
-        "responsavel": "Gilvandro Alves (PO) e QA",
-        "isExample": true,
-        "createdAt": "2026-11-25T10:00:00Z"
+        "resposta": "Desabilitar o botão enquanto envia e checar no back-end se já existe chamada registrada para aquela turma e data.",
+        "responsavel": "Gilvandro Alves (PO) e Thiago Pereira (Qualidade)",
+        "isExample": true
       }
     ],
     "E2": [
       {
-        "code": "R1",
+        "code": "EX1",
         "teamKey": "E2",
-        "risco": "Atraso no registro manual das despesas diárias pelo usuário",
-        "causaConsequencia": "Processo de cadastro com muitas etapas pode desmotivar o usuário a manter os registros em dia, comprometendo a precisão do saldo e dos relatórios.",
-        "probabilidade": "70%",
-        "impacto": "Moderado",
-        "nivel": "Médio",
-        "resposta": "Garantir o fluxo rápido de adição de receitas e despesas em até 3 cliques, com valores e categorias predefinidas.",
-        "responsavel": "Ana Luiza (UX/Frontend) e Thyago (Fullstack)",
-        "isExample": true,
-        "createdAt": "2026-11-25T10:00:00Z"
+        "risco": "Erro de cálculo ou formatação ao somar despesas e receitas no saldo mensal",
+        "causaConsequencia": "Misturar vírgula e ponto nos valores digitados pode gerar diferença nos totais e exibir o alerta visual errado.",
+        "probabilidade": "50%",
+        "impacto": "Alto",
+        "nivel": "Alto",
+        "resposta": "Padronizar o formato numérico antes de salvar no banco e validar os cálculos com exemplos de entradas e saídas.",
+        "responsavel": "Thyago Oliveira (PO) e Arthur Henrique (QA)",
+        "isExample": true
       }
     ]
   }
