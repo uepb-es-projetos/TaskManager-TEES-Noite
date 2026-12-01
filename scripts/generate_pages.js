@@ -283,34 +283,10 @@ const MASTER_CSS = `
   .sync-pill.live .sync-dot { background-color: var(--risk-low-dot); }
   .sync-pill.cache .sync-dot { background-color: var(--risk-med-dot); }
 
-  .context-bar {
-    background-color: #FFFFFF;
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 10px 0;
-  }
-
-  .context-bar-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .context-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .context-title { font-size: 14px; font-weight: 700; color: var(--uepb-black); }
-  .context-meta-tag {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--text-muted);
-  }
-
   .search-input-box {
-    width: 280px;
-    background-color: #F7F7F7;
+    width: 260px;
+    max-width: 100%;
+    background-color: #FFFFFF;
     border: 1px solid var(--border-medium);
     border-radius: 4px;
     padding: 6px 12px;
@@ -321,7 +297,7 @@ const MASTER_CSS = `
 
   .search-input-box:focus {
     background-color: #FFFFFF;
-    border-color: var(--uepb-black);
+    border-color: var(--uepb-red);
   }
 
   .app-container {
@@ -395,20 +371,20 @@ const MASTER_CSS = `
   }
 
   .directory-header {
-    background-color: #F7F7F7;
+    background-color: #FFFFFF;
     border-bottom: 1px solid var(--border-subtle);
-    padding: 12px 20px;
+    padding: 14px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
   .directory-header-title {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
+    color: var(--uepb-black);
   }
 
   .project-directory-list { display: flex; flex-direction: column; }
@@ -886,12 +862,10 @@ const MASTER_CSS = `
     font-size: 12.5px;
   }
   .example-guide-header {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
-    color: var(--uepb-black);
+    color: var(--uepb-red);
     margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
   table.example-guide-table { width: 100%; border-collapse: collapse; font-size: 12px; }
   table.example-guide-table th { text-align: left; padding: 4px 8px 4px 0; color: var(--text-muted); font-weight: 600; width: 165px; }
@@ -1025,24 +999,11 @@ function generateHtml() {
       <div class="brand-divider"></div>
       <div class="brand-titles">
         <span class="brand-discipline">${DISCIPLINE_TITLE}</span>
-        <span class="brand-sub">Matriz de Riscos 5x5 dos Projetos</span>
+        <span class="brand-sub">Matriz de Riscos &middot; ${TURMA_LABEL} &middot; 2026.2</span>
       </div>
     </div>
   </div>
 </header>
-
-<div class="context-bar noprint">
-  <div class="context-bar-inner">
-    <div class="context-title-group" id="context-title-container">
-      <span class="context-title">Diretório de Projetos</span>
-      <span style="color:var(--border-strong);">&middot;</span>
-      <span class="context-meta-tag">${TURMA_LABEL} &middot; 2026.2</span>
-    </div>
-    <div>
-      <input type="text" id="uepb-search-input" class="search-input-box" placeholder="Buscar projeto, PO, equipe ou risco..." oninput="handleSearchFilter(this.value)">
-    </div>
-  </div>
-</div>
 
 <div class="app-container">
   <div id="status-bar" style="display:none;" class="status-message"></div>
@@ -1360,8 +1321,8 @@ function renderHomeView(container) {
 
   html += '<div class="directory-panel">';
   html += '  <div class="directory-header">';
-  html += '    <span class="directory-header-title">Projetos de Software Cadastrados</span>';
-  html += '    <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Total: ' + (totalProjects === 1 ? '1 projeto' : totalProjects + ' projetos') + '</span>';
+  html += '    <span class="directory-header-title">Projetos (' + totalProjects + ')</span>';
+  html += '    <input type="text" id="uepb-search-input" class="search-input-box noprint" placeholder="Buscar projeto ou integrante..." oninput="handleSearchFilter(this.value)">';
   html += '  </div>';
   html += '  <div class="project-directory-list">';
 
@@ -1460,7 +1421,7 @@ function renderTeamView(teamKey, container) {
     if (example.nivel === "Baixo") exCls = "badge-baixa";
     if (example.nivel === "Alto") exCls = "badge-alta";
     html += '<div class="example-guide-box noprint">';
-    html += '  <div class="example-guide-header">Exemplo Didático de Risco (Referência)</div>';
+    html += '  <div class="example-guide-header">Exemplo de Preenchimento</div>';
     html += '  <table class="example-guide-table"><tbody>';
     html += '    <tr><th>Risco:</th><td>' + escapeHtml(example.risco) + '</td></tr>';
     html += '    <tr><th>Causa e Consequência:</th><td>' + escapeHtml(example.causaConsequencia) + '</td></tr>';
