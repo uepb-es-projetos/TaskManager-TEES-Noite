@@ -1055,10 +1055,7 @@ function generateHtml() {
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div class="footer-left-meta">
-      <strong>UNIVERSIDADE ESTADUAL DA PARAÍBA</strong> &middot; Campus VII &middot; Patos-PB
-    </div>
-    <div>
-      ${DISCIPLINE_TITLE} &middot; Professora Rebeca Barbosa Lourenço
+      Professora Rebeca Barbosa Lourenço
     </div>
   </div>
 </footer>
