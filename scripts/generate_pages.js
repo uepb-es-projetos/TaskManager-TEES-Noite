@@ -1029,9 +1029,6 @@ function generateHtml() {
         <span class="brand-sub">Matriz de Riscos 5x5 dos Projetos</span>
       </div>
     </div>
-    <div class="header-actions noprint">
-      <a href="https://github.com/${REPO_OWNER}/${REPO_NAME}" target="_blank" rel="noopener" class="btn-action-neutral">Repositório</a>
-    </div>
   </div>
 </header>
 
