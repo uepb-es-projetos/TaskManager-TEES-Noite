@@ -1013,8 +1013,6 @@ function generateHtml() {
       Universidade Estadual da Paraíba &middot; Campus VII (Patos-PB)
     </div>
     <div class="inst-topbar-actions">
-      <span class="topbar-turma-badge">${TURMA_LABEL}</span>
-      <span class="topbar-sep">&middot;</span>
       <button id="btn-refresh" class="topbar-btn-refresh" onclick="fetchRisksData(true)">Atualizar</button>
       <span class="topbar-sep">&middot;</span>
       <button class="topbar-btn-refresh" onclick="openPublishModal(currentSelectedTeam || '${firstTeamKey}')">+ Novo Risco</button>
@@ -1063,7 +1061,7 @@ function generateHtml() {
       <strong>UNIVERSIDADE ESTADUAL DA PARAÍBA</strong> &middot; Campus VII &middot; Patos-PB
     </div>
     <div>
-      ${DISCIPLINE_TITLE} (${TURMA_LABEL}) &middot; Professora Rebeca Barbosa Lourenço
+      ${DISCIPLINE_TITLE} &middot; Professora Rebeca Barbosa Lourenço
     </div>
   </div>
 </footer>
@@ -1431,7 +1429,7 @@ function renderHomeView(container) {
 
   html += '<div class="directory-panel">';
   html += '  <div class="directory-header">';
-  html += '    <span class="directory-header-title">Projetos de Software Cadastrados (' + escapeHtml(TURMA_LABEL) + ')</span>';
+  html += '    <span class="directory-header-title">Projetos de Software Cadastrados</span>';
   html += '    <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Total: ' + (totalProjects === 1 ? '1 projeto' : totalProjects + ' projetos') + '</span>';
   html += '  </div>';
   html += '  <div class="project-directory-list">';
