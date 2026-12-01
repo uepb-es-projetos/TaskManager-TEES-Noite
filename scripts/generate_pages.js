@@ -1370,8 +1370,6 @@ function renderHomeView(container) {
 
   keys.forEach(function(key) {
     const team = TEAMS[key];
-    const data = getTeamRisks(key);
-    const pubCount = data.published.length;
     const quadroUrl = team.quadro || team.projects || team.trello || "";
 
     html += '  <div class="project-item-row">';
@@ -1409,10 +1407,6 @@ function renderHomeView(container) {
     html += '    </div>';
 
     html += '    <div class="project-action-cell noprint">';
-    const countText = pubCount > 0
-      ? (pubCount + (pubCount === 1 ? ' risco' : ' riscos'))
-      : (data.examples.length + (data.examples.length === 1 ? ' risco (exemplo)' : ' riscos (exemplos)'));
-    html += '      <span class="risk-count-indicator">' + countText + '</span>';
     html += '      <a href="?equipe=' + team.id + '" class="btn-access-matrix">Acessar Matriz</a>';
     html += '    </div>';
     html += '  </div>';
@@ -1523,6 +1517,7 @@ function renderTeamView(teamKey, container) {
   html += '  <div class="table-toolbar">';
   html += '    <div>';
   html += '      <h3 class="section-heading-title">Registro de Riscos</h3>';
+  html += '      <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Total cadastrado: ' + data.published.length + (data.published.length === 1 ? ' risco' : ' riscos') + '</p>';
   html += '    </div>';
   html += '    <div class="table-actions-group noprint">';
   html += '      <a href="' + escapeHtml(buildNewIssueUrl(teamKey)) + '" target="_blank" rel="noopener" class="btn-action-primary" onclick="onIssueFormOpened()">Cadastrar Risco</a>';
