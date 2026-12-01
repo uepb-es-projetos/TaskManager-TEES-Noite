@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-01T20:30:04.896Z",
-  "total": 6,
+  "updatedAt": "2026-12-01T20:31:30.929Z",
+  "total": 7,
   "issues": [
+    {
+      "number": 7,
+      "title": "R7",
+      "body": "### Equipe\n\nE2 - MeuSaldo (Gastos Pessoais)\n\n### Risco (O que pode dar errado)\n\nErros no cálculo de saldo, totais por categoria e níveis de alerta do limite mensal.\n\n### Causa e consequência\n\nRegras de negócio mal implementadas, arredondamento de valores ou tratamento errado de datas e meses. O usuário vê informações financeiras incorretas e perde a confiança.\n\n### Probabilidade (Chance de acontecer)\n\n30%\n\n### Impacto (Gravidade para o projeto)\n\nAlto\n\n### Justificativa da escolha\n\nRisco médio\n\n### Ação preventiva / Resposta ao risco\n\nEscrever casos de teste para saldo, resumo mensal e limite (por exemplo, 79%, 80% e 100%). Testar com valores decimais e virada de mês. Backend revisa as regras em duplas.\n\n### Responsável pelo acompanhamento\n\nArthur Henrique (Documentação/QA)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/7",
+      "created_at": "2026-12-01T20:31:14Z",
+      "updated_at": "2026-12-01T20:31:14Z",
+      "user": {
+        "login": "thyagodnz"
+      },
+      "labels": []
+    },
     {
       "number": 6,
       "title": "R6",
