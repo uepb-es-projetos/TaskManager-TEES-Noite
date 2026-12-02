@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-02T02:25:22.033Z",
-  "total": 20,
+  "updatedAt": "2026-12-02T02:27:30.108Z",
+  "total": 21,
   "issues": [
+    {
+      "number": 21,
+      "title": "R10",
+      "body": "### Equipe\n\nE1 - Sistema de Gestão Pedagógica (STC)\n\n### Risco (O que pode dar errado)\n\nEscolha inadequada do banco de dados para o sistema.\n\n### Causa e consequência\n\nAtualmente, o projeto utiliza SQLite, mas ainda é necessário avaliar se essa tecnologia atende às necessidades do sistema, principalmente quanto ao armazenamento, acesso simultâneo e crescimento dos dados.\n\n### Probabilidade (Chance de acontecer)\n\n50%\n\n### Impacto (Gravidade para o projeto)\n\nMuito Alto\n\n### Justificativa da escolha\n\nO projeto utiliza SQLite atualmente, mas é necessário verificar se ele atende às necessidades da aplicação, considerando a quantidade de informações escolares, os acessos simultâneos e as condições de utilização do sistema.\n\n### Ação preventiva / Resposta ao risco\n\nAvaliar as necessidades do sistema e comparar alternativas de banco de dados, considerando desempenho, segurança, hospedagem e possibilidade de migração futura.\n\n### Responsável pelo acompanhamento\n\nGilvandro (PO) e equipe",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/21",
+      "created_at": "2026-12-02T02:27:16Z",
+      "updated_at": "2026-12-02T02:27:16Z",
+      "user": {
+        "login": "Gilvandro09am"
+      },
+      "labels": []
+    },
     {
       "number": 20,
       "title": "R9",
