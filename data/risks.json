@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-02T02:03:49.124Z",
-  "total": 12,
+  "updatedAt": "2026-12-02T02:07:49.595Z",
+  "total": 13,
   "issues": [
+    {
+      "number": 13,
+      "title": "R2",
+      "body": "### Equipe\n\nE1 - Sistema de Gestão Pedagógica (STC)\n\n### Risco (O que pode dar errado)\n\nAtraso na entrega das funcionalidades.\n\n### Causa e consequência\n\nO volume de telas e funcionalidades pode ultrapassar o tempo disponível, comprometendo a entrega do projeto.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nAlto\n\n### Justificativa da escolha\n\nO projeto possui diversas telas e funcionalidades para desenvolver, e o tempo disponível pode não ser suficiente para concluir todas as atividades planejadas.\n\n### Ação preventiva / Resposta ao risco\n\nDefinir prioridades, acompanhar o andamento das tarefas e desenvolver primeiro as funcionalidades essenciais.\n\n### Responsável pelo acompanhamento\n\nGilvandro (PO)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/13",
+      "created_at": "2026-12-02T02:07:35Z",
+      "updated_at": "2026-12-02T02:07:35Z",
+      "user": {
+        "login": "Gilvandro09am"
+      },
+      "labels": []
+    },
     {
       "number": 12,
       "title": "R1",
