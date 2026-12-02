@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-02T02:21:38.864Z",
-  "total": 19,
+  "updatedAt": "2026-12-02T02:25:22.033Z",
+  "total": 20,
   "issues": [
+    {
+      "number": 20,
+      "title": "R9",
+      "body": "### Equipe\n\nE1 - Sistema de Gestão Pedagógica (STC)\n\n### Risco (O que pode dar errado)\n\nDificuldade da equipe na utilização do Vite.js\n\n### Causa e consequência\n\nParte da equipe possui pouco conhecimento sobre o Vite.js, podendo gerar dificuldades na configuração, manutenção e desenvolvimento das funcionalidades, ocasionando atrasos.\n\n### Probabilidade (Chance de acontecer)\n\n70%\n\n### Impacto (Gravidade para o projeto)\n\nMuito Alto\n\n### Justificativa da escolha\n\nA equipe utiliza Vite.js no desenvolvimento do projeto, porém nem todos os integrantes possuem experiência com essa tecnologia. Essa dificuldade pode comprometer o andamento das atividades e exigir mais tempo de aprendizado.\n\n### Ação preventiva / Resposta ao risco\n\nRealizar estudos sobre a tecnologia, compartilhar conhecimentos entre os integrantes e consultar documentações e tutoriais durante o desenvolvimento.\n\n### Responsável pelo acompanhamento\n\nGilvandro (PO) e equipe.",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/20",
+      "created_at": "2026-12-02T02:25:06Z",
+      "updated_at": "2026-12-02T02:25:06Z",
+      "user": {
+        "login": "Gilvandro09am"
+      },
+      "labels": []
+    },
     {
       "number": 19,
       "title": "R8",
