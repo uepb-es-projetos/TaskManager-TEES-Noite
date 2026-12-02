@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-02T02:16:56.268Z",
-  "total": 17,
+  "updatedAt": "2026-12-02T02:19:36.018Z",
+  "total": 18,
   "issues": [
+    {
+      "number": 18,
+      "title": "R7",
+      "body": "### Equipe\n\nE1 - Sistema de Gestão Pedagógica (STC)\n\n### Risco (O que pode dar errado)\n\nFalta de comunicação entre os integrantes.\n\n### Causa e consequência\n\nA ausência de alinhamento sobre tarefas e alterações pode causar conflitos, retrabalho e atrasos.\n\n### Probabilidade (Chance de acontecer)\n\n50%\n\n### Impacto (Gravidade para o projeto)\n\nModerado\n\n### Justificativa da escolha\n\nA equipe possui integrantes com diferentes responsabilidades. A falta de comunicação pode causar dúvidas sobre as tarefas, conflitos e atrasos no desenvolvimento.\n\n### Ação preventiva / Resposta ao risco\n\nRealizar reuniões periódicas, atualizar as tarefas e manter a equipe informada sobre as mudanças no projeto.\n\n### Responsável pelo acompanhamento\n\nGilvandro(PO)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/18",
+      "created_at": "2026-12-02T02:19:20Z",
+      "updated_at": "2026-12-02T02:19:20Z",
+      "user": {
+        "login": "Gilvandro09am"
+      },
+      "labels": []
+    },
     {
       "number": 17,
       "title": "R6",
