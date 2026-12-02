@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-02T02:19:36.018Z",
-  "total": 18,
+  "updatedAt": "2026-12-02T02:21:38.864Z",
+  "total": 19,
   "issues": [
+    {
+      "number": 19,
+      "title": "R8",
+      "body": "### Equipe\n\nE1 - Sistema de Gestão Pedagógica (STC)\n\n### Risco (O que pode dar errado)\n\nFalta de testes e documentação das funcionalidades.\n\n### Causa e consequência\n\nA realização de testes insuficientes e a ausência de registros podem dificultar a identificação de erros e a manutenção do sistema.\n\n### Probabilidade (Chance de acontecer)\n\n50%\n\n### Impacto (Gravidade para o projeto)\n\nAlto\n\n### Justificativa da escolha\n\nA ausência de testes e documentação pode dificultar a identificação de erros, a correção de problemas e a continuidade do desenvolvimento do sistema.\n\n### Ação preventiva / Resposta ao risco\n\nDocumentar as funcionalidades desenvolvidas e realizar testes antes de considerar cada etapa concluída.\n\n### Responsável pelo acompanhamento\n\nThiago e Erinilson (Qualidade e Documentação)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/19",
+      "created_at": "2026-12-02T02:21:20Z",
+      "updated_at": "2026-12-02T02:21:20Z",
+      "user": {
+        "login": "Gilvandro09am"
+      },
+      "labels": []
+    },
     {
       "number": 18,
       "title": "R7",
