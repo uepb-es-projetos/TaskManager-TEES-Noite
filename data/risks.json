@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-01T20:41:51.212Z",
-  "total": 11,
+  "updatedAt": "2026-12-02T02:03:49.124Z",
+  "total": 12,
   "issues": [
+    {
+      "number": 12,
+      "title": "R1",
+      "body": "### Equipe\n\nE1 - Sistema de Gestão Pedagógica (STC)\n\n### Risco (O que pode dar errado)\n\nRequisitos mal definidos ou incompletos.\n\n### Causa e consequência\n\nFalta de clareza nas necessidades dos professores pode gerar funcionalidades inadequadas e retrabalho.\n\n### Probabilidade (Chance de acontecer)\n\n50%\n\n### Impacto (Gravidade para o projeto)\n\nAlto\n\n### Justificativa da escolha\n\nO sistema possui diferentes funcionalidades e perfis de usuários. Requisitos pouco claros podem resultar em funcionalidades que não atendam às necessidades dos profissionais da educação.\n\n### Ação preventiva / Resposta ao risco\n\nRevisar os requisitos com a equipe e considerar as necessidades levantadas com os professores antes de iniciar cada funcionalidade.\n\n### Responsável pelo acompanhamento\n\nGilvandro (PO), Taelis e Rodrigo (Requisitos e UX)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/12",
+      "created_at": "2026-12-02T02:03:34Z",
+      "updated_at": "2026-12-02T02:03:34Z",
+      "user": {
+        "login": "Gilvandro09am"
+      },
+      "labels": []
+    },
     {
       "number": 11,
       "title": "R11",
