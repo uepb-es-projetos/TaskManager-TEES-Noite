@@ -1,8 +1,20 @@
 {
   "repository": "uepb-es-projetos/TaskManager-TEES-Noite",
-  "updatedAt": "2026-12-02T02:07:49.595Z",
-  "total": 13,
+  "updatedAt": "2026-12-02T02:10:05.891Z",
+  "total": 14,
   "issues": [
+    {
+      "number": 14,
+      "title": "R3",
+      "body": "### Equipe\n\nE1 - Sistema de Gestão Pedagógica (STC)\n\n### Risco (O que pode dar errado)\n\nDificuldade na utilização das interfaces.\n\n### Causa e consequência\n\nUma organização inadequada das telas pode dificultar a navegação e o entendimento das funcionalidades pelos professores.\n\n### Probabilidade (Chance de acontecer)\n\n50%\n\n### Impacto (Gravidade para o projeto)\n\nModerado\n\n### Justificativa da escolha\n\nO sistema será utilizado por profissionais da educação com diferentes níveis de familiaridade com tecnologia. Por isso, uma interface pouco intuitiva pode dificultar sua utilização.\n\n### Ação preventiva / Resposta ao risco\n\nRealizar avaliações com professores, coletar sugestões e ajustar as interfaces conforme os feedbacks\n\n### Responsável pelo acompanhamento\n\nTaelis e Rodrigo (Requisitos e UX)",
+      "html_url": "https://github.com/uepb-es-projetos/TaskManager-TEES-Noite/issues/14",
+      "created_at": "2026-12-02T02:09:49Z",
+      "updated_at": "2026-12-02T02:09:49Z",
+      "user": {
+        "login": "Gilvandro09am"
+      },
+      "labels": []
+    },
     {
       "number": 13,
       "title": "R2",
